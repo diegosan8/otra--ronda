@@ -7,4 +7,6 @@ Juegos para jugar con amigos: https://otraronda.vercel.app
 - `cancion.html`: **¿Qué canción es?** Un solo celular, el del DJ. Reproduce listas públicas con el reproductor oficial de YouTube. No guarda música.
 - `truco.html` y `generala.html`: **anotadores** para un solo celular. Todo queda guardado en ese teléfono.
 
+- `privacidad.html`: privacidad y condiciones. Si cambia lo que se mide o se guarda, hay que actualizarla.
+
 Son páginas sueltas, sin servidor propio ni compilación. Cada cambio en `main` se publica solo.

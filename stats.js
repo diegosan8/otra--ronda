@@ -11,6 +11,11 @@ const GA_ID = window.TEST_GA || 'G-Y2K126KREV';
   if (!GA_ID || (location.hostname === 'localhost' && !window.TEST_GA)) { window.medir = () => {}; return; }
   window.dataLayer = window.dataLayer || [];
   window.gtag = function(){ dataLayer.push(arguments); };
+  // Sin cookies de publicidad en ningún lado, y sin cookies de estadísticas donde hace falta pedir permiso antes.
+  const EU = 'AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH'.split(' ');
+  const ads = { ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied' };
+  gtag('consent', 'default', { ...ads, analytics_storage:'denied', region:EU });
+  gtag('consent', 'default', { ...ads, analytics_storage:'granted' });
   gtag('js', new Date());
   // La dirección va sin parámetros ni #, porque ahí viaja la clave de la sala.
   const page_location = location.origin + location.pathname;

@@ -10,8 +10,18 @@ if (/\.github\.io$/.test(location.hostname)) location.replace('https://otraronda
 <title>Otra ronda</title>
 <meta name="description" content="Todos ven tu edad, tu plata o tu personaje, menos vos. Preguntá y adiviná.">
 <meta name="theme-color" content="#ffd23f">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icono.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Otra ronda">
+<meta property="og:title" content="Otra ronda: entrá a jugar">
+<meta property="og:description" content="Edad, plata o personaje: todos ven el tuyo, menos vos.">
+<meta property="og:image" content="https://otraronda.vercel.app/compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Otra ronda, juegos para jugar con amigos">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23ff2e74'/><text x='16' y='24' font-size='22' font-weight='900' text-anchor='middle' fill='white' font-family='sans-serif'>?</text></svg>">
 <style>
 :root{color-scheme:light;--bg:#ffd23f;--ink:#23103d;--pink:#e0185f;--card:#fff;--stripe:#35205a;--low:#d3124f}
 :root[data-mode=plata]{--bg:#63e2a4;--ink:#08301f;--pink:#0a6b45;--stripe:#11513a}
@@ -113,6 +123,7 @@ dialog::backdrop{background:rgb(20 12 35/.75)}
       <button class="main" id="go">Crear sala</button>
     </form>
     <p id="other" style="margin-top:20px"><a href="./" style="color:inherit">Ver los otros juegos</a></p>
+    <p style="margin-top:20px;font-size:15px"><a href="privacidad.html" style="color:inherit">Privacidad y condiciones</a></p>
   </section>
 
   <section id="room" hidden>

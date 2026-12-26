@@ -10,6 +10,17 @@ if (/\.github\.io$/.test(location.hostname)) location.replace('https://otraronda
 <title>¿Qué canción es? | Otra ronda</title>
 <meta name="description" content="Adiviná la canción con un segundo de música. Se juega desde el teléfono del DJ.">
 <meta name="theme-color" content="#7cc4ff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icono.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Otra ronda">
+<meta property="og:title" content="¿Qué canción es?">
+<meta property="og:description" content="Un segundo de música y el reloj en contra.">
+<meta property="og:image" content="https://otraronda.vercel.app/compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Otra ronda, juegos para jugar con amigos">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
 <style>
 :root{color-scheme:light;--bg:#7cc4ff;--ink:#0d1f4a;--accent:#1f3fd0}
@@ -96,6 +107,7 @@ dialog{border:0;border-radius:20px;padding:22px;max-width:340px;color:var(--ink)
     <p class="msg" id="ready" role="status" style="margin-top:12px"></p>
     <button class="main" id="begin" disabled>Empezar</button>
     <p style="margin-top:20px"><a href="./">Ver los otros juegos</a></p>
+    <p style="font-size:15px"><a href="privacidad.html" style="color:inherit">Privacidad y condiciones</a></p>
   </section>
 
   <section id="pass" hidden><p>Pasale el teléfono a</p><strong id="passName"></strong><p>Los demás no miren la pantalla.</p><button id="passOk"></button></section>

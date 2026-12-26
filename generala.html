@@ -10,6 +10,17 @@ if (/\.github\.io$/.test(location.hostname)) location.replace('https://otraronda
 <title>Anotador de generala | Otra ronda</title>
 <meta name="description" content="Planilla de generala para la mesa, con servidas, tachados y totales.">
 <meta name="theme-color" content="#b9a0ff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icono.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Otra ronda">
+<meta property="og:title" content="Anotador de generala">
+<meta property="og:description" content="La planilla completa, con servidas y tachados.">
+<meta property="og:image" content="https://otraronda.vercel.app/compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Otra ronda, juegos para jugar con amigos">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{color-scheme:light;--bg:#b9a0ff;--ink:#1f1147;--dark:#1f1147}
 *{box-sizing:border-box;min-width:0}
@@ -59,6 +70,7 @@ tfoot th,tfoot td{height:50px;font-size:21px;font-weight:900;border:0}tfoot th{f
     <label class="check"><input type="checkbox" id="doble">Jugar con doble generala</label>
     <button class="main" id="begin" style="margin-top:12px"></button>
     <p style="margin-top:20px"><a href="./">Ver los otros juegos</a></p>
+    <p style="font-size:15px"><a href="privacidad.html" style="color:inherit">Privacidad y condiciones</a></p>
   </section>
   <section id="game" hidden>
     <div class="top"><b id="turn" role="status"></b><button class="soft" id="undo">Deshacer</button><button class="soft" id="menu">Partida</button></div>
