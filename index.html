@@ -54,6 +54,9 @@ a b{align-self:flex-start;border-radius:12px;padding:8px 14px;font-size:15px}
 .sub{font-size:26px;margin:36px 0 14px}.small{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}.small a{min-height:0}.small svg{width:132px;height:60px;margin-bottom:16px}.small p{margin:0}
 .truco{background:#b8321f;color:#fff3dc}.gen{background:#b9a0ff;color:#1f1147}
 .art i{width:11px;border-radius:6px;background:#0d1f4a}
+#share{position:relative;display:inline-flex;align-items:center;gap:10px;margin-top:22px;min-height:54px;padding:12px 22px;border:0;border-radius:16px;background:#ff3d7f;color:#241038;font:inherit;font-size:19px;font-weight:800;cursor:pointer;touch-action:manipulation}
+#share svg{position:static;width:22px;opacity:1;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#share:active{transform:scale(.98)}#share:focus-visible{outline:4px solid var(--cream);outline-offset:4px}#said:empty{display:none}#said{margin-top:10px;font-size:16px}
 .legal{margin:36px 0 0;font-size:15px}.legal a{display:inline;padding:0;min-height:0;border-radius:4px;color:inherit;text-decoration:underline}
 </style>
 </head>
@@ -63,6 +66,8 @@ a b{align-self:flex-start;border-radius:12px;padding:8px 14px;font-size:15px}
     <svg viewBox="0 0 400 400" fill="none" aria-hidden="true"><g stroke="#e0185f"><circle cx="215" cy="180" r="128" stroke-width="15"/><circle cx="215" cy="180" r="112" stroke-width="2.5"/></g><g stroke="#ff8a3d"><circle cx="110" cy="285" r="88" stroke-width="9" stroke-dasharray="430 40 60 24"/><circle cx="110" cy="285" r="78" stroke-width="2"/></g></svg>
     <h1>Otra<br>ronda</h1>
     <p>Juegos para la mesa, con amigos y sin registrarse.</p>
+    <button id="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"/></svg>Mandala al grupo</button>
+    <p id="said" role="status"></p>
   </header>
   <nav aria-label="Juegos">
     <a class="edad" href="sala.html?juego=edad"><div class="art" aria-hidden="true"><span class="c">?</span><span class="c">?</span><span class="c up">73</span></div><h2>¿Qué edad tengo?</h2><p>Todos ven tu edad menos vos. Preguntá qué podés hacer y adivinala.</p><b>Cada uno con su celular</b></a>
@@ -80,5 +85,17 @@ a b{align-self:flex-start;border-radius:12px;padding:8px 14px;font-size:15px}
   <p class="legal"><span id="aviso" hidden>Usamos Google Analytics, con cookies, para contar visitas y partidas. No guardamos nombres ni lo que escriben. </span><a href="privacidad.html">Privacidad y condiciones</a></p>
 </main>
 <script src="stats.js"></script>
+<script>
+// En el celular abre el menú de compartir; en la compu, WhatsApp.
+document.getElementById('share').onclick = async () => {
+  const url = 'https://otraronda.vercel.app/', text = 'Para la próxima juntada: El impostor, ¿Quién soy?, mímica y más juegos. Es gratis y no hay que registrarse.';
+  medir('compartir', { juego:'inicio' });
+  if (navigator.share && matchMedia('(pointer:coarse)').matches){
+    try { await navigator.share({ title:'Otra ronda', text, url }); document.getElementById('said').textContent = '¡Gracias! Ya tienen con qué jugar.'; return; }
+    catch (e) { if (e.name === 'AbortError') return; }
+  }
+  const a = document.createElement('a'); a.href = 'https://wa.me/?text=' + encodeURIComponent(text + '\n' + url); a.target = '_blank'; a.rel = 'noopener'; a.click();
+};
+</script>
 </body>
 </html>
