@@ -43,30 +43,30 @@ dialog h2{margin:0 0 12px;font-size:26px;line-height:1.1;overflow-wrap:anywhere}
 #board{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .team{background:#fff3dc;color:var(--dark);border-radius:22px;padding:10px;display:flex;flex-direction:column}
 .team input{border:0;background:none;text-align:center;font-weight:900;font-size:21px;padding:4px;min-height:44px;border-radius:10px}
-.pts{all:unset;box-sizing:border-box;cursor:pointer;display:block;text-align:center;border-radius:16px;touch-action:manipulation;user-select:none;-webkit-user-select:none;padding-bottom:6px}
-.pts:active{background:#f4dfb8}.pts:focus-visible{outline:3px solid var(--dark)}
+.pts{text-align:center;padding-bottom:4px}
 .num{display:block;font-size:64px;line-height:1;font-weight:900;font-variant-numeric:tabular-nums}
 .zone{display:block;font-weight:700;font-size:15px;min-height:22px}
 .sticks{display:grid;justify-items:center;gap:4px;margin-top:6px}
 .sticks svg{width:58px;height:58px;display:block}
 .cut{width:88%;border-top:3px dashed #b8321f}
-.adds{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.adds button{padding:6px 0;font-size:18px}
-.adds .less{grid-column:1/-1;background:#ecd6ac;color:var(--dark)}
-.falta{width:100%;margin-top:6px;background:#b8321f;font-size:15px}
+.adds{display:grid;grid-template-columns:2fr 3fr;gap:8px;margin-top:10px;position:sticky;bottom:10px}
+.adds button{min-height:68px;padding:0;display:grid;place-items:center}.adds svg{width:30px;height:30px;stroke:currentColor;stroke-width:4;stroke-linecap:round}
+.adds .less{background:#ecd6ac;color:var(--dark)}
+.adds button:active{transform:scale(.97)}
 #games{text-align:center;font-weight:700;margin:14px 0}
 </style>
 </head>
 <body>
 <main>
   <h1 style="position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)">Anotador de truco</h1>
-  <div class="top"><b>Truco</b><button class="soft" id="undo">Deshacer</button><button class="soft" id="menu">Partida</button></div>
+  <div class="top"><b>Truco</b><button class="soft" id="menu">Partida</button></div>
   <div id="board"></div>
   <p id="games" role="status"></p>
   <p style="text-align:center"><a href="./">Ver los otros juegos</a></p>
     <p style="font-size:15px"><a href="privacidad.html" style="color:inherit">Privacidad y condiciones</a></p>
 </main>
 <dialog id="win"><h2 id="winText"></h2><p id="winSub"></p><div class="row"><button class="soft" id="back" style="background:#ecd6ac">Deshacer</button><button id="again">Revancha</button></div></dialog>
-<dialog id="opts"><h2>Partida</h2><p>Tocá el puntaje para sumar 1. "Falta" suma lo que le falta para ganar al que va arriba.</p><p style="font-weight:700;margin-bottom:8px">Empezar de cero:</p><div class="row"><button data-to="15">A 15</button><button data-to="30">A 30</button></div><div class="row" style="margin-top:10px"><button class="soft" id="zero" style="background:#ecd6ac">Borrar partidos ganados</button><button class="soft" id="close" style="background:#ecd6ac">Cerrar</button></div></dialog>
+<dialog id="opts"><h2>Partida</h2><p style="font-weight:700;margin-bottom:8px">Empezar de cero:</p><div class="row"><button data-to="15">A 15</button><button data-to="30">A 30</button></div><div class="row" style="margin-top:10px"><button class="soft" id="zero" style="background:#ecd6ac">Borrar partidos ganados</button><button class="soft" id="close" style="background:#ecd6ac">Cerrar</button></div></dialog>
 <script src="stats.js"></script>
 <script>
 const $ = id => document.getElementById(id);
@@ -83,17 +83,14 @@ function sticks(p){
   return h;
 }
 const over = () => s.pts.findIndex(p => p >= s.to);
-const falta = () => s.to - Math.max(...s.pts);
-$('board').innerHTML = [0, 1].map(i => `<section class="team"><input type="text" maxlength="14" aria-label="Nombre del equipo ${i + 1}"><button class="pts"><span class="num"></span><span class="zone"></span><span class="sticks"></span></button><div class="adds">${[1, 2, 3, 4].map(n => `<button data-n="${n}">+${n}</button>`).join('')}<button class="less" data-n="-1">Restar 1</button></div><button class="falta"></button></section>`).join('');
+$('board').innerHTML = [0, 1].map(i => `<section class="team"><input type="text" maxlength="14" aria-label="Nombre del equipo ${i + 1}"><div class="pts"><span class="num" role="status"></span><span class="zone"></span><span class="sticks"></span></div><div class="adds"><button class="less" data-n="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/></svg></button><button data-n="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></button></div></section>`).join('');
 const teams = [...document.querySelectorAll('.team')];
 teams.forEach((t, i) => {
   const name = t.querySelector('input');
   name.value = s.names[i];
   name.oninput = () => { s.names[i] = name.value.trim() || ['Nosotros', 'Ellos'][i]; save(); draw(); };
   name.onblur = () => { name.value = s.names[i]; };
-  t.querySelector('.pts').onclick = () => add(i, 1);
   for (const b of t.querySelectorAll('[data-n]')) b.onclick = () => add(i, Number(b.dataset.n));
-  t.querySelector('.falta').onclick = () => add(i, falta());
 });
 function add(i, n){
   if (over() >= 0) return finish();
@@ -115,14 +112,12 @@ function draw(){
     t.querySelector('.num').textContent = p;
     t.querySelector('.zone').textContent = s.to === 30 ? (buenas ? (p - 15) + ' buenas' : p + ' malas') : 'de 15';
     t.querySelector('.sticks').innerHTML = sticks(p);
-    t.querySelector('.pts').setAttribute('aria-label', s.names[i] + ': ' + p + '. Tocar para sumar 1');
-    t.querySelector('.falta').textContent = 'Falta envido +' + falta();
+    const less = t.querySelector('.less'); less.disabled = !p; less.setAttribute('aria-label', 'Restar 1 a ' + s.names[i]);
+    less.nextSibling.setAttribute('aria-label', 'Sumar 1 a ' + s.names[i]);
   });
-  $('undo').disabled = !s.past.length;
   $('games').textContent = s.games[0] + s.games[1] ? 'Partidos: ' + s.names[0] + ' ' + s.games[0] + ', ' + s.names[1] + ' ' + s.games[1] : '';
 }
 let lock; async function awake(){ try { if (!lock || lock.released) lock = await navigator.wakeLock.request('screen'); } catch {} }
-$('undo').onclick = undo;
 $('back').onclick = () => { $('win').close(); undo(); };
 $('again').onclick = () => { medir('partida_terminada', { juego:'truco' }); s.games[over()]++; $('win').close(); start(s.to); };
 $('win').oncancel = e => e.preventDefault();
