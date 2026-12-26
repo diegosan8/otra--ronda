@@ -8,7 +8,7 @@
 if (/\.github\.io$/.test(location.hostname)) location.replace('https://otraronda.vercel.app/' + location.pathname.split('/').slice(2).join('/') + location.search + location.hash);
 </script>
 <title>Otra ronda</title>
-<meta name="description" content="Todos ven tu edad, tu plata o tu personaje, menos vos. Preguntá y adiviná.">
+<meta name="description" content="Todos ven tu edad, tu plata o tu personaje, menos vos. Y uno de ustedes es el impostor.">
 <meta name="theme-color" content="#ffd23f">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icono.png">
@@ -25,6 +25,7 @@ if (/\.github\.io$/.test(location.hostname)) location.replace('https://otraronda
 <style>
 :root{color-scheme:light;--bg:#ffd23f;--ink:#23103d;--pink:#e0185f;--card:#fff;--stripe:#35205a;--low:#d3124f}
 :root[data-mode=plata]{--bg:#63e2a4;--ink:#08301f;--pink:#0a6b45;--stripe:#11513a}
+:root[data-mode=impostor]{--bg:#ff8a3d;--ink:#331100;--pink:#9c2600;--stripe:#552200;--low:#b30000}
 :root[data-mode=quien]{--bg:#ff9db5;--ink:#470d2a;--pink:#a3123f;--stripe:#681a40}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -84,16 +85,17 @@ details p{margin:8px 0 0}summary{font-weight:700;cursor:pointer;min-height:44px;
 .card b.long{font-size:23px;line-height:1.15;padding:6px}
 #range{font-size:14px}
 .modes{border:0;padding:0;margin:0 0 14px}.modes legend{font-weight:700;padding:0;margin-bottom:6px}
-.modes .opt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:16px}
+.modes .opt{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;font-size:16px}
 .modes .opt label{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;min-height:64px;padding:8px;border-radius:14px;border:3px solid transparent;cursor:pointer;line-height:1.2}
-.modes .opt label:has([value=edad]){background:#ffd23f;color:#23103d}.modes .opt label:has([value=plata]){background:#63e2a4;color:#08301f}.modes .opt label:has([value=quien]){background:#ff9db5;color:#470d2a}
+.modes .opt label:has([value=edad]){background:#ffd23f;color:#23103d}.modes .opt label:has([value=plata]){background:#63e2a4;color:#08301f}.modes .opt label:has([value=impostor]){background:#ff8a3d;color:#331100}.modes .opt label:has([value=quien]){background:#ff9db5;color:#470d2a}
 #home .modes .opt label{background:#fff}
 .modes .opt label:has(:checked){border-color:var(--ink);box-shadow:inset 0 0 0 3px #fff}
 #home .modes .opt label:has(:checked){background:var(--ink);color:#fff;box-shadow:none}
 .modes .opt label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
 .modes [type=radio]{position:absolute;opacity:0;width:1px;height:1px;min-height:0;margin:0;padding:0}
 .modes .money,.modes .chars{margin-top:12px}
-.modes .chars>p{margin:0 0 8px}.modes .cats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.modes .chars>p{margin:0 0 8px}.modes .spy{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin:0 0 12px}.modes .spy select{width:auto;margin:0 0 0 8px}.modes .spy label{display:flex;align-items:center;min-height:48px}.modes .spy input{width:24px;height:24px;min-height:0;margin:0 10px 0 0;flex:none;accent-color:var(--pink)}
+#list.plain li{background:#fff;border-radius:16px;padding:12px 10px;min-height:52px}#list.plain .name{margin:0 28px}#list.plain .x{color:var(--ink)}.modes .cats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 .modes .cats label{display:inline-flex;align-items:center;min-height:46px;padding:8px 14px;border-radius:14px;background:#fff;color:var(--ink);border:3px solid var(--ink);font-size:16px;line-height:1.2;cursor:pointer}
 .modes .cats label:has(:checked){background:var(--ink);color:#fff}.modes .cats label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
 .modes .cats input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;margin:0;padding:0}
@@ -148,7 +150,7 @@ dialog::backdrop{background:rgb(20 12 35/.75)}
     <p id="nowins">Todavía no acertó nadie.</p>
     <ul id="rank"></ul>
     <details id="log" hidden><summary>Ver ronda por ronda</summary><div id="rounds"></div></details>
-    <h2>¿No sabés qué preguntar?</h2>
+    <h2 id="ideaT"></h2>
     <p id="idea"></p>
     <div class="row"><button class="soft" id="more">Otra idea</button><button class="soft" id="leave">Salir de la sala</button></div>
   </section>
@@ -166,6 +168,7 @@ dialog::backdrop{background:rgb(20 12 35/.75)}
 
 <script src="stats.js"></script>
 <script src="personajes.js"></script>
+<script src="palabras.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js" defer></script>
 <script>
 // Sin servidor propio: los mensajes van cifrados (la clave sale del link) por dos relays MQTT públicos a la vez.
@@ -206,6 +209,11 @@ const IDEAS_QUIEN = [
   '¿Me tatuaría alguien?', '¿Caigo bien?', '¿Soy polémico?', '¿Vendrías conmigo a comer un asado?', '¿Soy más alto que vos?', '¿Tengo hijos famosos?', '¿Estuve en un escándalo?', '¿Hay alguien en esta mesa que se me parezca?', '¿Soy el malo de la historia?', '¿Hice reír a mucha gente?',
   '¿Trabajo con la pelota?', '¿Jugué un Mundial?', '¿Toco un instrumento?', '¿Uso traje?', '¿Me disfrazarían para un cumpleaños?', '¿Tengo cola o plumas?', '¿Vivo en el agua?', '¿Aparezco en un billete o en una moneda?', '¿Tengo una calle con mi nombre?', '¿Alguno de ustedes me vio en persona?'
 ];
+const IDEAS_IMPOSTOR = [
+  'Una pista muy clara le regala la palabra al impostor.', 'Una pista muy rara te hace quedar como sospechoso.', 'Si sos el impostor, escuchá las primeras pistas antes de arriesgar.', 'Si te toca empezar y sos el impostor, decí algo que sirva para casi todo.',
+  'Prestá atención al que repite pistas parecidas a las de otro.', 'Hagan dos vueltas de pistas antes de votar.', 'Pregunten "¿por qué dijiste eso?" al que más dude.', 'Voten todos juntos: a la cuenta de tres, señalen a alguien.',
+  'Si hay empate, una vuelta más de pistas entre los más votados.', 'Si descubren al impostor, pueden darle una última chance: que adivine la palabra.', 'Pistas de una sola palabra: así es más difícil.', 'No acuses muy rápido: el que acusa primero también es sospechoso.'
+];
 const COINS = {
   ARS:['Pesos argentinos', '$', 1000, 100000000], USD:['Dólares', 'US$', 1, 1000000], EUR:['Euros', '€', 1, 1000000], BRL:['Reales', 'R$', 5, 5000000],
   UYU:['Pesos uruguayos', '$U', 50, 40000000], CLP:['Pesos chilenos', 'CLP', 1000, 900000000], PYG:['Guaraníes', '₲', 5000, 5000000000], MXN:['Pesos mexicanos', 'MX$', 20, 20000000], GBP:['Libras', '£', 1, 1000000]
@@ -213,16 +221,21 @@ const COINS = {
 const MODES = {
   edad:{ name:'¿Qué edad tengo?', title:'¿A esta edad puedo…?', got:'una edad', mine:'mi edad', ask:'¿a mi edad puedo…?', pre:'¿A mi edad puedo ', yours:'tu edad', knows:'su edad', fresh:'Edades nuevas para todos.', note:'Ej.: puedo votar, no puedo jubilarme', color:'#ffd23f', ideas:IDEAS },
   plata:{ name:'¿Cuánta plata tengo?', title:'¿Con esta plata puedo…?', got:'una cantidad de plata', mine:'mi plata', ask:'¿con mi plata puedo…?', pre:'¿Con mi plata puedo ', yours:'tu plata', knows:'cuánta plata tiene', fresh:'Plata nueva para todos.', note:'Ej.: puedo comprar una moto, no una casa', color:'#63e2a4', ideas:IDEAS_PLATA },
-  quien:{ name:'¿Quién soy?', title:'¿Quién soy?', got:'un personaje', mine:'mi personaje', ask:'¿soy…?', pre:'', yours:'tu personaje', knows:'quién es', fresh:'Personajes nuevos para todos.', note:'Ej.: estoy vivo, no soy cantante', color:'#ff9db5', ideas:IDEAS_QUIEN }
+  quien:{ name:'¿Quién soy?', title:'¿Quién soy?', got:'un personaje', mine:'mi personaje', ask:'¿soy…?', pre:'', yours:'tu personaje', knows:'quién es', fresh:'Personajes nuevos para todos.', note:'Ej.: estoy vivo, no soy cantante', color:'#ff9db5', ideas:IDEAS_QUIEN },
+  impostor:{ name:'El impostor', title:'El impostor', mine:'mi palabra', pre:'', fresh:'Palabra nueva para todos.', note:'Ej.: Ana dudó mucho con su pista', color:'#ff8a3d', ideas:IDEAS_IMPOSTOR }
 };
 // Modo de la sala: lo fija el admin y vale para todos. Gana la versión (v) más alta.
-let cfg = { v:0, m:'edad', min:1000, max:100000000, cur:'ARS', cats:['futbol', 'cantantes', 'tele'], own:[] };
+let cfg = { v:0, m:'edad', min:1000, max:100000000, cur:'ARS', cats:['futbol', 'cantantes', 'tele'], own:[], imp:1, pista:true };
+// Categorías que ofrece cada juego y las que vienen marcadas.
+const LISTAS = { ...PALABRAS, ...PERSONAJES };
+const CATS = { quien:Object.keys(PERSONAJES), impostor:Object.keys(LISTAS).filter(k => k !== 'acciones') };
+const CATS_INI = { quien:['futbol', 'cantantes', 'tele'], impostor:['comidas', 'lugares', 'objetos', 'animales'] };
 const MAX = 1e12, OWN = 'propia', M = () => MODES[cfg.m];
 // Lista propia: un nombre por renglón o separados por coma, sin repetidos.
 const parse = t => { const seen = new Set(); return t.split(/[\n,;]+/).map(x => x.trim().replace(/\s+/g, ' ').slice(0, 40)).filter(x => x && !seen.has(x.toLowerCase()) && seen.add(x.toLowerCase())).slice(0, 200); };
-const poolOf = g => [...new Set(g.cats.flatMap(k => k === OWN ? g.own : PERSONAJES[k].lista))];
+const poolOf = g => [...new Set(g.cats.flatMap(k => k === OWN ? g.own : LISTAS[k].lista))];
 // Deja solo lo conocido de una configuración que llegó de otro celular.
-const clean = g => ({ v:g.v, m:g.m, min:g.min, max:g.max, cur:g.cur, cats:(Array.isArray(g.cats) ? g.cats : []).filter(k => k === OWN || Object.hasOwn(PERSONAJES, k)), own:parse((Array.isArray(g.own) ? g.own : []).filter(x => typeof x === 'string').slice(0, 200).join('\n')) });
+const clean = g => ({ v:g.v, m:g.m, min:g.min, max:g.max, cur:g.cur, cats:(Array.isArray(g.cats) ? g.cats : []).filter(k => k === OWN || Object.hasOwn(LISTAS, k)), imp:[1, 2, 3].includes(g.imp) ? g.imp : 1, pista:g.pista !== false, own:parse((Array.isArray(g.own) ? g.own : []).filter(x => typeof x === 'string').slice(0, 200).join('\n')) });
 const okCfg = g => !!g && Number.isInteger(g.v) && !!MODES[g.m] && !!COINS[g.cur] && Number.isInteger(g.min) && Number.isInteger(g.max) && g.min >= 0 && g.max <= MAX && g.min < g.max;
 const dots = n => String(n).replace(/\B(?=(\d{3})+$)/g, '.');
 function money(n, cur){
@@ -230,32 +243,43 @@ function money(n, cur){
   for (const [u, one, many] of [[1e12, 'billón', 'billones'], [1e6, 'millón', 'millones']]) if (n >= u && n % (u / 100) === 0){ const q = n / u, [a, b] = String(q).split('.'); t = dots(a) + (b ? ',' + b : '') + ' ' + (q === 1 ? one : many); break; }
   return COINS[cur][1] + ' ' + t;
 }
-const rangeText = g => g.m === 'quien' ? g.cats.map(k => k === OWN ? 'Lista propia' : PERSONAJES[k].nombre).join(' · ') : g.m === 'edad' ? 'Entre 1 y 105 años' : 'Entre ' + money(g.min, g.cur) + ' y ' + money(g.max, g.cur);
+const catName = k => k === OWN ? 'Lista propia' : LISTAS[k].nombre;
+const rangeText = g => CATS[g.m] ? g.cats.map(catName).join(' · ') : g.m === 'edad' ? 'Entre 1 y 105 años' : 'Entre ' + money(g.min, g.cur) + ' y ' + money(g.max, g.cur);
 
 // Selector de modo: se usa al crear la sala y al cambiar de ronda.
 function picker(box, onchange){
   const n = box.id;
-  box.innerHTML = '<legend></legend><div class="opt">' + Object.entries(MODES).map(([k, m]) => `<label><input type="radio" name="${n}" value="${k}">${m.name}</label>`).join('') + `</div><div class="money"><label for="${n}Cur">Moneda</label><select id="${n}Cur">${Object.entries(COINS).map(([k, c]) => `<option value="${k}">${c[0]} (${c[1]})</option>`).join('')}</select><div class="two"><label>Desde<input id="${n}Min" inputmode="numeric" autocomplete="off"></label><label>Hasta<input id="${n}Max" inputmode="numeric" autocomplete="off"></label></div></div><div class="chars"><p>Elegí una o más categorías.</p><div class="cats">${[...Object.entries(PERSONAJES).map(([k, c]) => [k, c.nombre]), [OWN, 'Lista propia']].map(([k, t]) => `<label><input type="checkbox" value="${k}">${t}</label>`).join('')}</div><div class="own"><label for="${n}Own">Tus personajes, uno por renglón</label><textarea id="${n}Own" rows="4" placeholder="El tío Cacho&#10;La profe de matemática&#10;Messi"></textarea></div><p class="total" role="status"></p></div><p class="bad" role="alert" hidden></p>`;
+  box.innerHTML = '<legend></legend><div class="opt">' + Object.entries(MODES).map(([k, m]) => `<label><input type="radio" name="${n}" value="${k}">${m.name}</label>`).join('') + `</div><div class="money"><label for="${n}Cur">Moneda</label><select id="${n}Cur">${Object.entries(COINS).map(([k, c]) => `<option value="${k}">${c[0]} (${c[1]})</option>`).join('')}</select><div class="two"><label>Desde<input id="${n}Min" inputmode="numeric" autocomplete="off"></label><label>Hasta<input id="${n}Max" inputmode="numeric" autocomplete="off"></label></div></div><div class="chars"><div class="spy"><label>Impostores<select id="${n}Imp"><option>1</option><option>2</option><option>3</option></select></label><label><input type="checkbox" id="${n}Pista">Darle la categoría al impostor</label></div><p>Elegí una o más categorías.</p><div class="cats">${[...Object.keys(LISTAS), OWN].map(k => [k, catName(k)]).map(([k, t]) => `<label><input type="checkbox" value="${k}">${t}</label>`).join('')}</div><div class="own"><label for="${n}Own"></label><textarea id="${n}Own" rows="4"></textarea></div><p class="total" role="status"></p></div><p class="bad" role="alert" hidden></p>`;
   const cur = $(n + 'Cur'), lo = $(n + 'Min'), hi = $(n + 'Max'), bad = box.querySelector('.bad'), num = e => Number(e.value.replace(/\D/g, '')), mode = () => box.querySelector(':checked').value;
-  const own = $(n + 'Own'), cats = () => [...box.querySelectorAll('.cats :checked')].map(c => c.value), chars = () => ({ ...cfg, m:'quien', cats:cats(), own:cats().includes(OWN) ? parse(own.value) : [] });
+  const own = $(n + 'Own'), cats = () => [...box.querySelectorAll('.cats :checked')].map(c => c.value), chars = () => ({ ...cfg, m:mode(), cats:cats(), own:cats().includes(OWN) ? parse(own.value) : [], imp:Number(imp.value), pista:pista.checked }), imp = $(n + 'Imp'), pista = $(n + 'Pista');
+  // Cada juego recuerda sus categorías y su lista propia.
+  const MIAS = { quien:'mis-personajes', impostor:'mis-palabras' };
+  let chosen = {}, mine = {}, at = '';
+  function swapCats(){
+    const m = mode(); if (!CATS[m] || m === at) return; at = m;
+    for (const c of box.querySelectorAll('.cats input')){ c.closest('label').hidden = c.value !== OWN && !CATS[m].includes(c.value); c.checked = !c.closest('label').hidden && chosen[m].includes(c.value); }
+    own.value = mine[m].join('\n'); box.querySelector('.spy').hidden = m !== 'impostor';
+    box.querySelector('.own label').textContent = m === 'quien' ? 'Tus personajes, uno por renglón' : 'Tus palabras, una por renglón';
+    own.placeholder = m === 'quien' ? 'El tío Cacho\nLa profe de matemática\nMessi' : 'La casa de la abuela\nEl auto de Luis\nVacaciones';
+  }
   let last = 'ARS';
-  const count = () => { const c = poolOf(chars()).length; bad.hidden = true; box.querySelector('.own').hidden = !cats().includes(OWN); box.querySelector('.total').textContent = c === 1 ? '1 personaje.' : c + ' personajes.'; };
-  const sync = () => { box.querySelector('.money').hidden = mode() !== 'plata'; box.querySelector('.chars').hidden = mode() !== 'quien'; count(); onchange?.(mode()); };
-  box.querySelector('.cats').onchange = () => { count(); if (cats().includes(OWN) && !own.value) own.focus(); };
-  own.oninput = () => { count(); store.set('mis-personajes', parse(own.value)); };
+  const count = () => { if (!CATS[mode()]) return void (bad.hidden = true); const c = poolOf(chars()).length, w = mode() === 'quien' ? 'personaje' : 'palabra'; bad.hidden = true; box.querySelector('.own').hidden = !cats().includes(OWN); box.querySelector('.total').textContent = c + ' ' + w + (c === 1 ? '.' : 's.'); };
+  const sync = () => { box.querySelector('.money').hidden = mode() !== 'plata'; box.querySelector('.chars').hidden = !CATS[mode()]; swapCats(); count(); onchange?.(mode()); };
+  box.querySelector('.cats').onchange = () => { chosen[mode()] = cats(); count(); if (cats().includes(OWN) && !own.value) own.focus(); };
+  own.oninput = () => { mine[mode()] = parse(own.value); count(); store.set(MIAS[mode()], mine[mode()]); };
   for (const r of box.querySelectorAll('[type=radio]')) r.onchange = sync;
   for (const e of [lo, hi]) e.oninput = () => { e.value = e.value.replace(/\D/g, '') && dots(Math.min(num(e), MAX)); bad.hidden = true; };
   cur.onchange = () => { if (num(lo) === COINS[last][2] && num(hi) === COINS[last][3]){ lo.value = dots(COINS[cur.value][2]); hi.value = dots(COINS[cur.value][3]); } last = cur.value; bad.hidden = true; };
   return {
     legend(t){ box.querySelector('legend').textContent = t; },
-    set(g){ box.querySelector(`[value=${g.m}]`).checked = true; cur.value = last = g.cur; lo.value = dots(g.min); hi.value = dots(g.max); for (const c of box.querySelectorAll('.cats input')) c.checked = g.cats.includes(c.value); own.value = (g.own.length ? g.own : store.get('mis-personajes') || []).join('\n'); sync(); },
+    set(g){ box.querySelector(`[value=${g.m}]`).checked = true; cur.value = last = g.cur; lo.value = dots(g.min); hi.value = dots(g.max); for (const m in CATS){ const same = g.m === m && g.v; chosen[m] = same ? g.cats : CATS_INI[m]; mine[m] = same && g.own.length ? g.own : store.get(MIAS[m]) || []; } at = ''; imp.value = g.imp; pista.checked = g.pista; sync(); },
     // Devuelve null y avisa si el rango no sirve.
     get(){
       if (mode() === 'edad') return { ...cfg, m:'edad' };
-      if (mode() === 'quien'){
-        const g = chars(), c = poolOf(g).length, need = Math.max(2, code ? live().length : 0);
+      if (CATS[mode()]){
+        const g = chars(), c = poolOf(g).length, need = Math.max(2, code && mode() === 'quien' ? live().length : 0);
         if (c >= need) return g;
-        bad.textContent = !g.cats.length ? 'Elegí al menos una categoría.' : 'Faltan personajes: hay ' + c + ' y hacen falta ' + need + ' como mínimo.'; bad.hidden = false; bad.scrollIntoView({ block:'nearest' }); return null;
+        bad.textContent = !g.cats.length ? 'Elegí al menos una categoría.' : (mode() === 'quien' ? 'Faltan personajes: hay ' : 'Faltan palabras: hay ') + c + ' y hacen falta ' + need + ' como mínimo.'; bad.hidden = false; bad.scrollIntoView({ block:'nearest' }); return null;
       }
       const g = { ...cfg, m:'plata', cur:cur.value, min:num(lo), max:num(hi) };
       if (okCfg(g) && hi.value && lo.value) return g;
@@ -315,8 +339,17 @@ function pickChar(r){
 function deal(r, id){ const v = (casts[r]?.[id]?.[0] || 0) + 1, name = pickChar(r); (casts[r] ||= {})[id] = [v, name]; }
 // El admin reparte al empezar la ronda; quien llega después toma uno libre, ya con el estado de la sala.
 function ensure(){ if (!me || cfg.m !== 'quien' || !cfg.v || !poolOf(cfg).length || charOf(round, me.id)) return false; deal(round, me.id); return true; }
+// El impostor: la ronda guarda la palabra, quiénes son impostores y quién empieza.
+const word = (r = round) => charOf(r, 'palabra'), spies = (r = round) => (charOf(r, 'impostor') || '').split(',').filter(Boolean);
+const MINP = 3;
+function dealSpies(r){
+  const v = (casts[r]?.palabra?.[0] || 0) + 1, w = pickChar(r), bag = live().map(([id]) => [Math.random(), id]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+  const n = Math.min(cfg.imp, Math.max(1, Math.floor((bag.length - 1) / 2)));
+  casts[r] = { ...casts[r], palabra:[v, w], impostor:[v, bag.slice(0, n).join(',')], empieza:[v, bag[crypto.getRandomValues(new Uint32Array(1))[0] % bag.length]] };
+}
+const wordCat = w => catName(cfg.cats.find(k => k === OWN ? cfg.own.includes(w) : LISTAS[k].lista.includes(w)) || cfg.cats[0]);
 const okCast = e => Array.isArray(e) && Number.isInteger(e[0]) && e[0] > 0 && typeof e[1] === 'string' && !!e[1];
-const valueText = id => cfg.m === 'quien' ? charOf(round, id) || '…' : cfg.m === 'edad' ? String(ageOf(id)) : money(moneyOf(id), cfg.cur);
+const valueText = id => cfg.m === 'impostor' ? (spies().includes(id) ? 'Sos el impostor' : word() || '…') : cfg.m === 'quien' ? charOf(round, id) || '…' : cfg.m === 'edad' ? String(ageOf(id)) : money(moneyOf(id), cfg.cur);
 
 // Cada mensaje es el estado completo de la sala. Quien sabe algo que falta en lo recibido, contesta con lo suyo.
 const state = () => JSON.stringify({ n:round, p:Object.keys(players).sort().map(id => [id, players[id].v, players[id].name, players[id].out ? 1 : 0, players[id].seen || 0]), a:[admin.id, admin.v], w:wins, t:[clock.k, clock.rest || Math.max(0, clock.end - Date.now()), clock.rest ? 1 : 0], g:cfg, s:recent(res, round), q:recent(casts, round) });
@@ -344,10 +377,10 @@ async function receive(buf){
   const s = m.s && typeof m.s === 'object' ? m.s : {}, from = Math.max(round, m.n) - 10; let tell = 0;
   for (const r in s) if (/^\d+$/.test(r) && r > from && okRes(s[r]) && s[r].v > (res[r]?.v || 0)){ res[r] = s[r]; news = true; if (+r >= round) tell = +r; }
   for (const r in res) if (r > from && !(s[r]?.v >= res[r].v)) more = true;
-  const q = m.q && typeof m.q === 'object' ? m.q : {}, swapped = [];
+  const q = m.q && typeof m.q === 'object' ? m.q : {}, swapped = []; let redealt = false;
   for (const r in q) if (/^\d+$/.test(r) && r > from && q[r] && typeof q[r] === 'object') for (const id in q[r]){
     const e = q[r][id], old = casts[r]?.[id]; if (!okCast(e) || !/^[a-z0-9]{1,20}$/.test(id)) continue;
-    if (!old || e[0] > old[0] || e[0] === old[0] && e[1] < old[1]){ (casts[r] ||= {})[id] = [e[0], e[1].slice(0, 40)]; news = true; if (old && +r === now && now === round && id !== me?.id) swapped.push(nameOf(id)); }
+    if (!old || e[0] > old[0] || e[0] === old[0] && e[1] < old[1]){ (casts[r] ||= {})[id] = [e[0], e[1].slice(0, 40)]; news = true; if (old && +r === now && now === round && id !== me?.id) players[id] ? swapped.push(nameOf(id)) : id === 'palabra' && (redealt = true); }
   }
   for (const r in casts) if (r > from) for (const id in casts[r]){ const a = casts[r][id], b = q[r]?.[id]; if (!b || b[0] !== a[0] || b[1] !== a[1]) more = true; }
   const was = cfg.m;
@@ -370,6 +403,7 @@ async function receive(buf){
     save();
     if (me && players[me.id].out){ me = null; store.set('sala-' + code, null); screen(); toast('Te sacaron de la sala. Podés volver a entrar.'); }
     draw();
+    if (redealt){ shown = false; draw(); if (me) toast('El admin cambió la palabra. Mirá la tuya de nuevo.'); }
     if (me && swapped.length) toast(join(swapped) + (swapped.length > 1 ? ' cambiaron' : ' cambió') + ' de personaje.');
     if (me && who.length) notice(who);
     if (me && tell) results(tell);
@@ -382,11 +416,16 @@ function setRound(n, changed){
   for (const d of ['note', 'end', 'dlg']) if ($(d).open) $(d).close();
   store.set('ronda-' + code, n); draw();
   const was = me && charOf(n - 1, me.id);
+  if (me && word(n - 1)){
+    const i = spies(n - 1).map(nameOf);
+    $('noteText').textContent = (i.length > 1 ? 'Los impostores eran ' : 'El impostor era ') + join(i) + '. La palabra era "' + word(n - 1) + '". ' + winners(n - 1) + '.';
+    $('note').showModal();
+  }
   if (me) toast((was ? 'Eras ' + was + '. ' : '') + (wins[n - 1]?.length ? winners(n - 1) + '. ' : '') + '¡Ronda ' + n + '! ' + (changed ? 'Ahora se juega a: ' + M().name : M().fresh));
 }
 const nameOf = id => players[id]?.name || 'Alguien';
 const join = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1] : a[0];
-function winners(r){ const w = wins[r].map(nameOf), many = w.length > 1; return w.length ? (res[r] ? (many ? 'Ganaron ' : 'Ganó ') : (many ? 'Acertaron ' : 'Acertó ')) + join(w) : res[r] ? 'Sin ganador' : 'Nadie acertó'; }
+function winners(r){ if (word(r)) return !wins[r]?.length ? 'Sin ganador' : wins[r].some(id => spies(r).includes(id)) ? (spies(r).length > 1 ? 'Se escaparon' : 'Se escapó') : (spies(r).length > 1 ? 'Los descubrieron' : 'Lo descubrieron'); const w = wins[r].map(nameOf), many = w.length > 1; return w.length ? (res[r] ? (many ? 'Ganaron ' : 'Ganó ') : (many ? 'Acertaron ' : 'Acertó ')) + join(w) : res[r] ? 'Sin ganador' : 'Nadie acertó'; }
 const isAdmin = () => !!me && admin.id === me.id;
 
 async function open(c){
@@ -424,27 +463,37 @@ function draw(){
   $('swap').hidden = !isAdmin();
   $('hello').textContent = me.name + ', ronda ' + round + (isAdmin() ? ' (sos el admin)' : '');
   $('next').hidden = !isAdmin(); if ($('secs').textContent !== '¡Tiempo!' || $('clock').hidden) paint();
-  $('how').hidden = !others.length;
+  $('how').hidden = !others.length || cfg.m === 'impostor'; $('list').classList.toggle('plain', cfg.m === 'impostor');
   $('age').textContent = shown ? valueText(me.id) : '?';
   $('age').className = shown && cfg.m !== 'edad' ? 'long' : '';
-  $('recast').hidden = cfg.m !== 'quien' || players[me.id].seen === round;
+  const spy = cfg.m === 'impostor', dealt = !!word(), all = live().length;
+  $('recast').hidden = spy ? !isAdmin() || !dealt : cfg.m !== 'quien' || players[me.id].seen === round;
+  $('recast').textContent = spy ? 'Cambiar la palabra' : 'Cambiar mi personaje';
+  $('next').textContent = spy ? (dealt ? 'Terminar ronda' : 'Repartir palabras') : 'Nueva ronda';
+  $('next').disabled = spy && !dealt && all < MINP;
+  $('ideaT').textContent = spy ? 'Consejos' : '¿No sabés qué preguntar?'; $('more').textContent = spy ? 'Otro consejo' : 'Otra idea';
   const seen = players[me.id].seen === round;
   $('reveal').textContent = shown ? 'Tapar' : 'Ver ' + M().mine;
-  $('tip').textContent = shown ? '¿Le habías pegado?' : seen ? 'Ya viste ' + M().yours + '. Volvés a jugar en la próxima ronda.' : 'Preguntales a los demás: ' + M().ask;
+  $('reveal').hidden = spy && !dealt;
+  const first = nameOf(charOf(round, 'empieza')), im = spies().includes(me.id);
+  $('tip').textContent = spy ? (!dealt ? (all < MINP ? 'Hacen falta al menos ' + MINP + ' jugadores. Mandales el link.' : isAdmin() ? 'Cuando estén todos, repartí las palabras.' : 'Esperando a que el admin reparta las palabras.') : shown ? (im ? (cfg.pista ? 'Categoría: ' + wordCat(word()) + '. Disimulá.' : 'Disimulá.') : 'Que no se te note.') : (spies().length > 1 ? 'Hay ' + spies().length + ' impostores. ' : '') + 'Empieza ' + first + '. Cada uno da una pista y después votan.') : shown ? '¿Le habías pegado?' : seen ? 'Ya viste ' + M().yours + '. Volvés a jugar en la próxima ronda.' : 'Preguntales a los demás: ' + M().ask;
   $('count').textContent = others.length ? 'Los demás (' + others.length + ')' : 'Todavía no apareció nadie más. Mandales el link.';
   $('list').replaceChildren(...others.map(([id, p]) => {
     const el = (t, c, s) => { const e = document.createElement(t); if (c) e.className = c; if (s) e.textContent = s; return e; };
-    const li = el('li', p.seen === round ? 'seen' : ''), card = el('button', 'card'), i = el('i');
+    const li = el('li', !spy && p.seen === round ? 'seen' : ''), card = el('button', 'card'), i = el('i');
     li.dataset.id = id; if (peek === id) li.classList.add('up');
+    if (!spy){
     card.setAttribute('aria-label', 'Dar vuelta la tarjeta de ' + p.name);
     i.append(el('em', '', '?'), el('b', cfg.m === 'edad' ? '' : 'long', valueText(id))); card.append(i);
     if (cfg.m === 'quien') i.lastChild.style.fontSize = Math.max(13, Math.min(23, 200 / Math.max(...valueText(id).split(/[\s-]/).map(w => w.length)))) + 'px'; // que entre la palabra más larga
+    li.append(card);
+    }
     card.onpointerdown = e => { if (e.button) return; if (peek === id) return hide(); show(id); peekAt = Date.now(); };
     card.onclick = e => { if (!e.detail) peek === id ? hide() : (show(id), later()); };
     card.oncontextmenu = e => e.preventDefault();
-    li.append(card, el('span', 'name', p.name));
+    li.append(el('span', 'name', p.name));
     if (id === admin.id) li.append(el('small', '', 'Admin'));
-    if (p.seen === round) li.append(el('small', '', 'Ya sabe ' + M().knows));
+    if (!spy && p.seen === round) li.append(el('small', '', 'Ya sabe ' + M().knows));
     if (isAdmin()){ const x = el('button', 'x', '×'); x.setAttribute('aria-label', 'Sacar a ' + p.name); x.onclick = () => ask('¿Sacar a ' + p.name + ' de la sala?', () => remove(id)); li.append(x); }
     return li;
   }));
@@ -455,7 +504,7 @@ function draw(){
   $('nowins').hidden = !!top.length;
   $('rank').replaceChildren(...top.map(({ n, c }) => { const li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('strong'); a.textContent = n; b.textContent = c; li.append(a, b); return li; }));
   $('log').hidden = !Object.keys(wins).length;
-  $('rounds').replaceChildren(...Object.keys(wins).sort((a, b) => b - a).map(r => { const e = document.createElement('p'); e.textContent = 'Ronda ' + r + ': ' + winners(r) + (casts[r] ? '. ' + Object.keys(casts[r]).filter(id => players[id]).map(id => nameOf(id) + ' era ' + charOf(r, id)).join(', ') : '') + (res[r] ? '. ' + sorted(res[r]).map(x => nameOf(x[0]) + ' ' + offText(x).toLowerCase()).join(', ') : ''); return e; }));
+  $('rounds').replaceChildren(...Object.keys(wins).sort((a, b) => b - a).map(r => { const e = document.createElement('p'); e.textContent = 'Ronda ' + r + ': ' + winners(r) + (word(r) ? '. La palabra era ' + word(r) + ', impostor: ' + join(spies(r).map(nameOf)) : casts[r] ? '. ' + Object.keys(casts[r]).filter(id => players[id]).map(id => nameOf(id) + ' era ' + charOf(r, id)).join(', ') : '') + (res[r] ? '. ' + sorted(res[r]).map(x => nameOf(x[0]) + ' ' + offText(x).toLowerCase()).join(', ') : ''); return e; }));
 }
 // Apuntes: quedan solo en este celular, nunca se mandan a la sala.
 let notesKey = '';
@@ -469,7 +518,7 @@ function notes(){
 $('notes').oninput = () => store.set('notas-' + code, { k:notesKey, text:$('notes').value });
 // Reloj del turno: lo maneja el admin y suena en cada celular.
 // El tiempo se edita y queda guardado en este celular, uno por juego.
-const PER = { edad:30, plata:30, quien:60 };
+const PER = { edad:30, plata:30, quien:60, impostor:30 };
 const per = () => store.get('segundos')?.[cfg.m] || PER[cfg.m];
 function setPer(){ const n = Math.round(Number($('per').value.replace(/\D/g, ''))) || PER[cfg.m], s = Math.min(999, Math.max(5, n)); store.set('segundos', { ...store.get('segundos'), [cfg.m]:s }); $('per').value = s; }
 let audio, wake;
@@ -532,18 +581,20 @@ function later(){ clearTimeout(peekTimer); peekTimer = setTimeout(hide, 3000); }
 function turn(){ for (const li of $('list').children) li.classList.toggle('up', li.dataset.id === peek); }
 addEventListener('pointerup', () => { if (!peekAt) return; const held = Date.now() - peekAt > 350; peekAt = 0; held ? hide() : later(); });
 addEventListener('pointercancel', () => { if (peekAt) hide(); });
-addEventListener('blur', () => { if (peek) hide(); });
+addEventListener('blur', () => { if (peek) hide(); if (shown && cfg.m === 'impostor') cover(); });
+// La palabra se tapa sola, por si alguien espía.
+let coverTimer; function cover(){ clearTimeout(coverTimer); shown = false; draw(); }
 // Colores y textos del modo. Antes de crear la sala muestra el elegido en el inicio.
 function paintMode(){
   const k = code ? cfg.m : homePick.mode, m = MODES[k];
   document.documentElement.dataset.mode = k;
   document.querySelector('[name=theme-color]').content = m.color;
   $('title').textContent = m.title; document.title = m.title + ' | Otra ronda';
-  $('intro').textContent = 'Te toca ' + m.got + (k === 'quien' ? '. Todos lo ven, menos vos. Hacé preguntas de sí o no y adivinalo.' : (k === 'edad' ? ' entre 1 y 105 años' : '') + '. Todos la ven, menos vos. Preguntá qué podés hacer y adivinala.');
+  $('intro').textContent = k === 'impostor' ? 'Todos reciben la misma palabra, menos el impostor. Cada uno da una pista y después votan quién miente. De 3 jugadores en adelante.' : 'Te toca ' + m.got + (k === 'quien' ? '. Todos lo ven, menos vos. Hacé preguntas de sí o no y adivinalo.' : (k === 'edad' ? ' entre 1 y 105 años' : '') + '. Todos la ven, menos vos. Preguntá qué podés hacer y adivinala.');
   $('notes').placeholder = m.note;
   if (code && deckOf !== k) idea();
 }
-const asked = (location.search.match(/[?&]juego=(edad|plata|quien)\b/) || [])[1] || 'edad';
+const asked = (location.search.match(/[?&]juego=(edad|plata|quien|impostor)\b/) || [])[1] || 'edad';
 // El link dice a qué se juega, para que el invitado lo vea bien aunque todavía no se haya conectado.
 const link = () => location.origin + location.pathname + '?juego=' + cfg.m + '#' + code;
 const homePick = { mode:'edad' };
@@ -592,7 +643,8 @@ $('resOk').onclick = () => $('results').close();
 $('ok').onclick = () => $('note').close();
 $('note').onclose = () => { names = []; };
 $('reveal').onclick = () => {
-  if (shown){ shown = false; return draw(); }
+  if (shown) return cover();
+  if (cfg.m === 'impostor'){ shown = true; draw(); clearTimeout(coverTimer); coverTimer = setTimeout(cover, 6000); return; }
   const p = players[me.id], show = () => { shown = true; if (p.seen !== round){ p.seen = round; save(); send(); } draw(); };
   p.seen === round ? show() : ask('¿Querés ver ' + M().yours + '? Les avisa a todos y no jugás hasta la próxima ronda.', show);
 };
@@ -612,9 +664,15 @@ function showOff(){
 }
 function endRound(swap){
   if (!isAdmin()) return;
-  endPick.set(swap ? { ...cfg, m:Object.keys(MODES)[(Object.keys(MODES).indexOf(cfg.m) + 1) % 3] } : cfg);
+  endPick.set(swap ? { ...cfg, m:Object.keys(MODES)[(Object.keys(MODES).indexOf(cfg.m) + 1) % Object.keys(MODES).length] } : cfg);
   const plata = cfg.m === 'plata', old = res[round];
   dirty = false;
+  if (cfg.m === 'impostor'){
+    $('endQ').textContent = word() ? '¿Cómo terminó la ronda ' + round + '?' : '¿A qué juegan ahora?';
+    $('endP').textContent = word() ? 'Al confirmar, todos ven quién era el impostor.' : '';
+    $('pick').innerHTML = word() ? [['civ', spies().length > 1 ? 'Descubrieron a los impostores' : 'Descubrieron al impostor'], ['imp', spies().length > 1 ? 'Se escaparon los impostores' : 'Se escapó el impostor'], ['', 'Sin ganador']].map(([v, t]) => `<label><input type="radio" name="fin" value="${v}"${v ? '' : ' checked'}>${t}</label>`).join('') : '';
+    $('endYes').textContent = 'Empezar ronda ' + (round + 1); $('pick').onchange = null; $('end').showModal(); return;
+  }
   $('endQ').textContent = plata ? 'Fin de la ronda ' + round : '¿Alguien acertó en la ronda ' + round + '?';
   $('endP').textContent = plata ? 'Poné cuánto dijo cada uno, en ' + COINS[cfg.cur][0].toLowerCase() + '. Queda tildado el más cercano; si no ganó nadie, destildalo.' : 'Tildá a quienes acertaron, si hubo.';
   $('pick').replaceChildren(...live().map(([id, p]) => {
@@ -630,7 +688,7 @@ function endRound(swap){
   $('pick').onchange = label;
   label(); $('end').showModal();
 }
-$('next').onclick = () => endRound(false);
+$('next').onclick = () => { if (cfg.m !== 'impostor' || word()) return endRound(false); if (!isAdmin() || live().length < MINP) return; dealSpies(round); save(); send(); draw(); };
 $('swap').onclick = () => endRound(true);
 $('play').onclick = () => {
   if (!isAdmin()) return;
@@ -657,7 +715,7 @@ if (view){ view.onscroll = lift; view.onresize = () => { lift(); requestAnimatio
 $('notes').onfocus = () => setTimeout(clear, 350);
 $('redo').onclick = () => { if (isAdmin()){ setClock(clock.k + 1, 0); send(); } };
 $('per').onchange = () => { setPer(); paint(); }; $('per').onfocus = () => $('per').select();
-$('recast').onclick = () => ask('¿Cambiar tu personaje por otro? Sirve si los demás no lo conocen.', () => { deal(round, me.id); save(); send(); draw(); toast('Listo, ya tenés otro personaje.'); });
+$('recast').onclick = () => cfg.m === 'impostor' ? ask('¿Cambiar la palabra? También se sortea de nuevo al impostor.', () => { if (!isAdmin()) return; dealSpies(round); shown = false; save(); send(); draw(); toast('Listo, hay palabra nueva.'); }) : ask('¿Cambiar tu personaje por otro? Sirve si los demás no lo conocen.', () => { deal(round, me.id); save(); send(); draw(); toast('Listo, ya tenés otro personaje.'); });
 $('endNo').onclick = () => $('end').close();
 $('endYes').onclick = () => {
   if (!isAdmin()) return $('end').close();
@@ -666,11 +724,13 @@ $('endYes').onclick = () => {
     dirty = false; showOff(); label(); save(); send(); draw(); return;
   }
   const g = endPick.get(), was = cfg.m; if (!g) return;
-  if (['m', 'min', 'max', 'cur', 'cats', 'own'].some(k => String(g[k]) !== String(cfg[k]))){ cfg = { ...clean(g), v:cfg.v + 1 }; paintMode(); }
-  wins[round] = [...document.querySelectorAll('#pick input:checked')].map(c => c.value);
+  if (['m', 'min', 'max', 'cur', 'cats', 'own', 'imp', 'pista'].some(k => String(g[k]) !== String(cfg[k]))){ cfg = { ...clean(g), v:cfg.v + 1 }; paintMode(); }
+  const end = document.querySelector('#pick [name=fin]:checked')?.value, bad = spies();
+  wins[round] = was === 'impostor' ? (end ? live().map(([id]) => id).filter(id => bad.includes(id) === (end === 'imp')) : []) : [...document.querySelectorAll('#pick input:checked')].map(c => c.value);
   medir('ronda', { juego:was, jugadores:live().length });
   if (clock.rest || clock.end > Date.now()) setClock(clock.k + 1, 0);
   if (cfg.m === 'quien') for (const [id] of live()) deal(round + 1, id);
+  if (cfg.m === 'impostor' && live().length >= MINP) dealSpies(round + 1);
   setRound(round + 1, cfg.m !== was); save(); send();
 };
 $('leave').onclick = () => {
@@ -686,7 +746,7 @@ const copy = async () => { try { await navigator.clipboard.writeText(link()); to
 $('copy').onclick = copy;
 $('share').onclick = () => {
   medir('invitar', { juego:cfg.m });
-  const text = M().title + ' Entrá a la sala, todos van a ver ' + M().yours + ' menos vos:\n' + link();
+  const text = cfg.m === 'impostor' ? 'Jugamos a El impostor. Entrá a la sala:\n' + link() : M().title + ' Entrá a la sala, todos van a ver ' + M().yours + ' menos vos:\n' + link();
   const a = document.createElement('a');
   a.href = 'https://wa.me/?text=' + encodeURIComponent(text); a.target = '_blank'; a.rel = 'noopener'; a.click();
 };

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<script>
+// La dirección anterior lleva a la nueva.
+if (/\.github\.io$/.test(location.hostname)) location.replace('https://otraronda.vercel.app/' + location.pathname.split('/').slice(2).join('/') + location.search + location.hash);
+</script>
+<title>Dígalo con mímica | Otra ronda</title>
+<meta name="description" content="Dígalo con mímica por equipos, con categorías, lista propia y reloj. Un solo celular para todos.">
+<meta name="theme-color" content="#fff1d6">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icono.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Otra ronda">
+<meta property="og:title" content="Dígalo con mímica">
+<meta property="og:description" content="Por equipos, sin hablar y con el reloj en contra.">
+<meta property="og:image" content="https://otraronda.vercel.app/compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Otra ronda, juegos para jugar con amigos">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:light;--bg:#fff1d6;--ink:#1d2b53;--red:#c62b12}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:auto;padding:24px 16px 48px}
+h1{font-size:clamp(38px,11vw,58px);line-height:1;letter-spacing:-.035em;font-weight:900;margin:0 0 12px;text-wrap:balance}
+h2{font-size:20px;margin:28px 0 10px}p{margin:0 0 14px}a{color:inherit}
+[hidden]{display:none!important}
+button,input[type=text],textarea{font:inherit;border-radius:14px;min-height:50px;padding:10px 16px}
+button{border:0;background:var(--ink);color:#fff;font-weight:700;cursor:pointer;touch-action:manipulation}
+button:active{transform:scale(.98)}button:disabled{opacity:.5}
+.soft{background:#fff;color:var(--ink);border:3px solid var(--ink)}.main{background:var(--red);width:100%;font-size:19px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+input[type=text],textarea{width:100%;border:3px solid var(--ink);background:#fff;color:var(--ink);font-size:18px}
+textarea{display:block;min-height:120px;resize:vertical;margin:6px 0 8px}label{font-weight:700}
+#teams{display:grid;gap:10px;margin-bottom:10px}#teams div{display:flex;gap:8px}#teams button{width:52px;padding:0;flex:none;font-size:22px}
+#cats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+#cats label{display:inline-flex;align-items:center;min-height:46px;padding:8px 14px;border-radius:14px;background:#fff;border:3px solid var(--ink);font-size:16px;line-height:1.2;cursor:pointer}
+#cats label:has(:checked){background:var(--ink);color:#fff}#cats label:has(:focus-visible){outline:3px solid var(--red);outline-offset:3px}
+#cats input{position:absolute;opacity:0;width:1px;height:1px}
+#secs0{max-width:120px;text-align:center;font-weight:700}
+.panel{background:var(--ink);color:#fff;border-radius:26px;padding:28px 18px;text-align:center;margin-bottom:14px}
+.panel strong{display:block;font-size:40px;line-height:1.05;letter-spacing:-.02em;font-weight:900;color:#ffd23f;overflow-wrap:anywhere;margin:4px 0 10px}.panel p:last-child{margin:0}
+#word{display:grid;place-items:center;min-height:210px;width:100%;background:var(--ink);color:#fff;border-radius:26px;padding:22px 16px;margin-bottom:14px;user-select:none;-webkit-user-select:none}
+#word b{font-size:clamp(34px,11vw,56px);line-height:1.05;letter-spacing:-.025em;font-weight:900;color:#ffd23f;text-wrap:balance;overflow-wrap:break-word;max-width:100%}
+#word small{font-size:15px;font-weight:400;display:block;margin-bottom:8px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+#yes{min-height:86px;font-size:22px;background:#0b6b3f;flex:1.5}#pass{min-height:86px;font-size:18px}
+#hits{list-style:none;margin:0 0 16px;padding:0}#hits label{display:flex;align-items:center;gap:12px;min-height:50px;border-bottom:2px solid #1d2b5333;overflow-wrap:anywhere}#hits input{width:26px;height:26px;margin:0;flex:none;accent-color:#0b6b3f}
+#rank{list-style:none;margin:0;padding:0}#rank li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:2px solid #1d2b5333;font-weight:700}#rank span{overflow-wrap:anywhere}#rank strong{font-size:22px}
+#play{padding-bottom:96px}
+#clock{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:5;width:92px;height:92px;border-radius:50%;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:var(--ink);color:#fff;border:5px solid #fff;box-shadow:0 6px 18px rgb(0 0 0/.35)}
+#clock.rest{background:#fff;color:var(--ink);border-color:var(--ink)}#clock.low{background:var(--red);color:#fff;border-color:#fff}
+#clock span{font-size:28px;line-height:1;font-weight:900;font-variant-numeric:tabular-nums}#clock svg{width:24px;height:24px;fill:currentColor}
+.msg{font-weight:700}
+dialog{border:0;border-radius:22px;padding:22px;width:min(92vw,360px);color:var(--ink)}dialog::backdrop{background:rgb(15 20 45/.72)}dialog p{font-size:20px;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+  <section id="setup">
+    <h1>Dígalo con mímica</h1>
+    <p>Uno actúa sin hablar y su equipo adivina. Suman un punto por cada una que saquen antes de que suene el reloj. Alcanza con un solo celular: lo tiene el que actúa.</p>
+    <h2>Equipos</h2>
+    <div id="teams"></div>
+    <button class="soft" id="addTeam">Agregar equipo</button>
+    <h2>Categorías</h2>
+    <p>Elegí una o más.</p>
+    <div id="cats"></div>
+    <div id="ownBox" hidden><label for="own">Tus palabras, una por renglón</label><textarea id="own" rows="4" placeholder="El casamiento de Luis&#10;La abuela buscando los anteojos&#10;El perro del vecino"></textarea></div>
+    <p id="total" role="status"></p>
+    <h2><label for="secs0">Segundos por turno</label></h2>
+    <input type="text" id="secs0" inputmode="numeric" autocomplete="off" maxlength="3">
+    <p class="msg" id="msg" role="alert" hidden style="margin-top:14px"></p>
+    <button class="main" id="begin" style="margin-top:20px"></button>
+    <p style="margin-top:20px"><a href="./">Ver los otros juegos</a></p>
+    <p style="font-size:15px"><a href="privacidad.html">Privacidad y condiciones</a></p>
+  </section>
+
+  <section id="ready" hidden>
+    <div class="panel"><p>Le toca a</p><strong id="who"></strong><p>Pasale el celular a quien actúa. Los demás no miren la pantalla.</p></div>
+    <button class="main" id="go">Ver la primera y arrancar</button>
+    <h2>Puntos</h2>
+    <ul id="rank"></ul>
+    <div class="row" style="margin-top:20px"><button class="soft" id="edit">Equipos y categorías</button><button class="soft" id="zero">Puntos a cero</button></div>
+    <p style="text-align:center;margin-top:20px"><a href="./">Ver los otros juegos</a></p>
+  </section>
+
+  <section id="play" hidden>
+    <div id="word" aria-live="polite"><div style="text-align:center;max-width:100%"><small id="cat"></small><b id="text"></b></div></div>
+    <div class="row"><button class="soft" id="pass">Pasar</button><button id="yes">¡La sacaron!</button></div>
+    <p class="msg" id="count" style="margin:14px 100px 0 0"></p>
+    <button id="clock"><span id="secs" role="timer"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path id="icon"/></svg></button>
+  </section>
+
+  <section id="done" hidden>
+    <h1>¡Tiempo!</h1>
+    <p id="sum"></p>
+    <ul id="hits"></ul>
+    <button class="main" id="next"></button>
+  </section>
+</main>
+<dialog id="dlg"><p>¿Poner los puntos de todos en cero?</p><div class="row"><button class="soft" id="no">Cancelar</button><button id="ok">Sí</button></div></dialog>
+<script src="stats.js"></script>
+<script src="personajes.js"></script>
+<script src="palabras.js"></script>
+<script>
+const $ = id => document.getElementById(id), OWN = 'propia';
+const LISTAS = { ...PALABRAS, ...PERSONAJES }, KEYS = ['peliculas', 'acciones', 'trabajos', 'juegos', 'objetos', 'lugares', 'comidas', ...Object.keys(PERSONAJES), OWN];
+const nameOf = k => k === OWN ? 'Lista propia' : LISTAS[k].nombre;
+let s = { teams:['Equipo 1', 'Equipo 2'], pts:[0, 0], turn:0, played:0, cats:['peliculas', 'acciones', 'animales'], own:[], secs:90, used:[] };
+try { s = { ...s, ...JSON.parse(localStorage.getItem('mimica') || '{}') }; } catch {}
+s.cats = s.cats.filter(k => KEYS.includes(k));
+const save = () => { try { localStorage.setItem('mimica', JSON.stringify(s)); } catch {} };
+const parse = t => { const seen = new Set(); return t.split(/[\n,;]+/).map(x => x.trim().replace(/\s+/g, ' ').slice(0, 60)).filter(x => x && !seen.has(x.toLowerCase()) && seen.add(x.toLowerCase())).slice(0, 300); };
+const pool = () => { const m = new Map(); for (const k of s.cats) for (const w of k === OWN ? s.own : LISTAS[k].lista) if (!m.has(w)) m.set(w, k); return m; };
+const view = id => { for (const x of ['setup', 'ready', 'play', 'done']) $(x).hidden = x !== id; scrollTo(0, 0); };
+
+/* ---------- preparar ---------- */
+function setup(){
+  $('teams').replaceChildren(...s.teams.map((t, i) => {
+    const d = document.createElement('div'), n = document.createElement('input'); n.type = 'text'; n.maxLength = 18; n.value = t; n.autocomplete = 'off'; n.setAttribute('aria-label', 'Nombre del equipo ' + (i + 1));
+    n.oninput = () => { s.teams[i] = n.value.trim() || 'Equipo ' + (i + 1); save(); }; n.onblur = () => { n.value = s.teams[i]; }; d.append(n);
+    if (s.teams.length > 2){ const x = document.createElement('button'); x.className = 'soft'; x.textContent = '×'; x.setAttribute('aria-label', 'Sacar a ' + t); x.onclick = () => { s.teams.splice(i, 1); s.pts.splice(i, 1); if (s.turn > i) s.turn--; s.turn %= s.teams.length; save(); setup(); }; d.append(x); }
+    return d;
+  }));
+  $('addTeam').hidden = s.teams.length >= 6;
+  $('begin').textContent = s.played ? 'Seguir jugando' : 'Empezar'; $('msg').hidden = true; total();
+}
+function total(){ const n = pool().size; $('ownBox').hidden = !s.cats.includes(OWN); $('total').textContent = n + (n === 1 ? ' palabra.' : ' palabras.'); }
+$('cats').innerHTML = KEYS.map(k => `<label><input type="checkbox" value="${k}"${s.cats.includes(k) ? ' checked' : ''}>${nameOf(k)}</label>`).join('');
+$('cats').onchange = () => { s.cats = [...$('cats').querySelectorAll(':checked')].map(c => c.value); $('msg').hidden = true; save(); total(); };
+$('own').value = s.own.join('\n'); $('own').oninput = () => { s.own = parse($('own').value); $('msg').hidden = true; save(); total(); };
+$('secs0').value = s.secs;
+$('secs0').onchange = () => { const n = Math.round(Number($('secs0').value.replace(/\D/g, ''))) || 90; s.secs = $('secs0').value = Math.min(999, Math.max(10, n)); save(); };
+$('addTeam').onclick = () => { let n = s.teams.length + 1; while (s.teams.includes('Equipo ' + n)) n++; s.teams.push('Equipo ' + n); s.pts.push(0); save(); setup(); };
+$('begin').onclick = () => {
+  if (pool().size < 5){ $('msg').textContent = s.cats.length ? 'Hacen falta al menos 5 palabras.' : 'Elegí al menos una categoría.'; $('msg').hidden = false; return; }
+  medir('partida', { juego:'mimica', categoria:s.cats.join(',').slice(0, 100) }); ready();
+};
+$('edit').onclick = () => { setup(); view('setup'); };
+
+/* ---------- turno ---------- */
+let now = null, turn = [], clock = { end:0, left:0, warned:false }, tick, audio, lock;
+function ready(){
+  $('who').textContent = s.teams[s.turn];
+  $('rank').replaceChildren(...s.teams.map((t, i) => [t, s.pts[i]]).sort((a, b) => b[1] - a[1]).map(([t, p]) => { const li = document.createElement('li'); li.append(Object.assign(document.createElement('span'), { textContent:t }), Object.assign(document.createElement('strong'), { textContent:p })); return li; }));
+  view('ready');
+}
+// No repite palabras hasta que se terminan las de las categorías elegidas.
+function draw(){
+  const all = pool(), here = new Set(turn.map(t => t.w)); let free = [...all.keys()].filter(w => !s.used.includes(w));
+  if (!free.length){ s.used = s.used.filter(w => !all.has(w)); free = [...all.keys()].filter(w => !here.has(w)); if (!free.length) free = [...all.keys()]; }
+  now = free[crypto.getRandomValues(new Uint32Array(1))[0] % free.length]; s.used.push(now); s.used = s.used.slice(-900); save();
+  $('text').textContent = now; $('cat').textContent = nameOf(all.get(now));
+  const long = Math.max(...now.split(' ').map(w => w.length)); $('text').style.fontSize = long > 9 ? `min(56px,${Math.floor(134 / long)}vw)` : '';
+  const n = turn.filter(t => t.ok).length; $('count').textContent = n + (n === 1 ? ' adivinada' : ' adivinadas');
+}
+const left = () => clock.end ? Math.max(0, clock.end - Date.now()) : clock.left;
+function paint(){
+  const ms = left(), n = Math.ceil(ms / 1000), on = !!clock.end;
+  if (on && !ms) return finish();
+  if (on && ms <= 10000 && !clock.warned){ clock.warned = true; beep(1, 660, .15); }
+  $('secs').textContent = n < 60 ? n : Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0');
+  $('clock').className = !on ? 'rest' : ms <= 10000 ? 'low' : '';
+  $('icon').setAttribute('d', on ? 'M6 4h4v16H6zM14 4h4v16h-4z' : 'M7 4v16l13-8z'); $('clock').setAttribute('aria-label', on ? 'Pausar' : 'Seguir');
+  $('yes').disabled = $('pass').disabled = !on; $('text').style.visibility = $('cat').style.visibility = on ? '' : 'hidden';
+}
+function run(){ clock.end = Date.now() + clock.left; clearInterval(tick); tick = setInterval(paint, 200); paint(); }
+function pause(){ clock.left = left(); clock.end = 0; clearInterval(tick); paint(); }
+$('clock').onclick = () => { sound(); clock.end ? pause() : run(); };
+$('go').onclick = () => { sound(); turn = []; clock = { end:0, left:s.secs * 1000, warned:false }; view('play'); draw(); run(); navigator.wakeLock?.request('screen').then(w => { lock = w; }).catch(() => {}); };
+const mark = ok => { if (!clock.end) return; turn.push({ w:now, ok }); navigator.vibrate?.(15); draw(); };
+$('yes').onclick = () => mark(true); $('pass').onclick = () => mark(false);
+function finish(){
+  clearInterval(tick); clock.end = 0; clock.left = 0; lock?.release().catch(() => {}); beep(4, 980, .3); navigator.vibrate?.([400, 150, 400, 150, 700]);
+  turn.push({ w:now, ok:false });
+  $('hits').replaceChildren(...turn.map(t => { const li = document.createElement('li'), l = document.createElement('label'), c = document.createElement('input'); c.type = 'checkbox'; c.checked = t.ok; c.onchange = () => { t.ok = c.checked; sum(); }; l.append(c, t.w); li.append(l); return li; }));
+  sum(); view('done');
+}
+function sum(){ const n = turn.filter(t => t.ok).length; $('sum').textContent = 'Tildadas, las que sacaron. Si la última fue justo, tildala.'; $('next').textContent = n ? 'Sumar ' + n + ' a ' + s.teams[s.turn] : 'No sacaron ninguna, seguir'; }
+$('next').onclick = () => {
+  s.pts[s.turn] += turn.filter(t => t.ok).length; s.turn = (s.turn + 1) % s.teams.length; s.played++; save();
+  medir('ronda', { juego:'mimica', categoria:s.cats.join(',').slice(0, 100) }); ready();
+};
+$('zero').onclick = () => $('dlg').showModal(); $('no').onclick = () => $('dlg').close();
+$('ok').onclick = () => { s.pts = s.pts.map(() => 0); s.turn = 0; s.played = 0; save(); $('dlg').close(); ready(); };
+document.addEventListener('visibilitychange', () => { if (document.hidden && clock.end) pause(); });
+
+/* ---------- sonido ---------- */
+function sound(){ try { audio ||= new (window.AudioContext || window.webkitAudioContext)(); if (audio.state !== 'running') audio.resume().catch(() => {}); } catch {} }
+function beep(times, hz, len){
+  if (audio?.state !== 'running') return;
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {} // iPhone: suena aunque esté en silencio
+  for (let i = 0; i < times; i++){
+    const o = audio.createOscillator(), g = audio.createGain(), at = audio.currentTime + i * (len + .12);
+    o.type = 'square'; o.frequency.value = hz; g.gain.setValueAtTime(.4, at); g.gain.setValueAtTime(.4, at + len - .04); g.gain.linearRampToValueAtTime(0, at + len);
+    o.connect(g).connect(audio.destination); o.start(at); o.stop(at + len);
+  }
+}
+setup();
+</script>
+</body>
+</html>

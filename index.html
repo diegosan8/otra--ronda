@@ -8,7 +8,7 @@
 if (/\.github\.io$/.test(location.hostname)) location.replace('https://otraronda.vercel.app/' + location.pathname.split('/').slice(2).join('/') + location.search + location.hash);
 </script>
 <title>Otra ronda</title>
-<meta name="description" content="Juegos para jugar con amigos: adiviná quién sos, tu edad, tu plata o qué canción suena. Con anotador de truco y generala.">
+<meta name="description" content="Juegos para jugar con amigos: el impostor, dígalo con mímica, quién soy, qué edad tengo, cuánta plata tengo y qué canción es. Con anotador de truco y generala.">
 <meta name="theme-color" content="#241038">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icono.png">
@@ -43,6 +43,8 @@ a b{align-self:flex-start;border-radius:12px;padding:8px 14px;font-size:15px}
 .edad{background:#ffd23f;color:#23103d}.edad b{background:#23103d;color:#fff}
 .plata{background:#63e2a4;color:#08301f}.plata b{background:#08301f;color:#fff}
 .quien{background:#ff9db5;color:#470d2a}.quien b{background:#470d2a;color:#fff}
+.imp{background:#ff8a3d;color:#331100}.imp b{background:#331100;color:#fff}
+.mim{background:#fff1d6;color:#1d2b53}.mim b{background:#1d2b53;color:#fff}
 .tema{background:#7cc4ff;color:#0d1f4a}.tema b{background:#0d1f4a;color:#fff}
 .art{height:96px;display:flex;align-items:center;gap:10px;margin-bottom:18px}
 .c{width:68px;height:88px;border-radius:14px;border:4px solid #fff;background:repeating-linear-gradient(45deg,#23103d 0 7px,#35205a 7px 14px);color:#ffd23f;display:grid;place-items:center;font-size:32px;font-weight:900}
@@ -66,6 +68,8 @@ a b{align-self:flex-start;border-radius:12px;padding:8px 14px;font-size:15px}
     <a class="edad" href="sala.html?juego=edad"><div class="art" aria-hidden="true"><span class="c">?</span><span class="c">?</span><span class="c up">73</span></div><h2>¿Qué edad tengo?</h2><p>Todos ven tu edad menos vos. Preguntá qué podés hacer y adivinala.</p><b>Cada uno con su celular</b></a>
     <a class="plata" href="sala.html?juego=plata"><div class="art" aria-hidden="true"><span class="bill">US$</span><span class="bill">$</span></div><h2>¿Cuánta plata tengo?</h2><p>¿Te alcanza para un alfajor o para una isla? Gana el que más se acerca.</p><b>Cada uno con su celular</b></a>
     <a class="quien" href="sala.html?juego=quien"><div class="art" aria-hidden="true"><svg viewBox="0 0 92 96" width="92" height="96"><circle cx="46" cy="52" r="42" fill="#470d2a"/><g fill="#ff9db5"><circle cx="32" cy="58" r="5"/><circle cx="60" cy="58" r="5"/></g><path d="M34 74q12 9 24 0" stroke="#ff9db5" stroke-width="5" stroke-linecap="round" fill="none"/><g transform="rotate(-5 46 26)"><rect x="12" y="8" width="68" height="34" rx="6" fill="#fff"/><text x="46" y="35" text-anchor="middle" font-size="29" font-weight="900" font-family="system-ui,sans-serif" fill="#a3123f">?</text></g></svg></div><h2>¿Quién soy?</h2><p>Todos ven tu personaje menos vos. Preguntá por sí o por no y adivinalo.</p><b>Cada uno con su celular</b></a>
+    <a class="imp" href="sala.html?juego=impostor"><div class="art" aria-hidden="true"><svg viewBox="0 0 236 96" width="236" height="96"><g font-family="system-ui,sans-serif" font-weight="900" font-size="17" text-anchor="middle"><g fill="#fff"><rect x="0" y="6" width="68" height="84" rx="14"/><rect x="76" y="6" width="68" height="84" rx="14"/></g><g fill="#9c2600"><text x="34" y="54">asado</text><text x="110" y="54">asado</text></g><g transform="rotate(7 194 48)"><rect x="156" y="6" width="68" height="84" rx="14" fill="#331100"/><path d="M168 42q22-9 44 0 2 16-10 16-8 0-12-7-4 7-12 7-12 0-10-16z" fill="#ff8a3d"/><g fill="#331100"><circle cx="181" cy="48" r="4"/><circle cx="199" cy="48" r="4"/></g></g></g></svg></div><h2>El impostor</h2><p>Todos tienen la misma palabra menos uno, que tiene que disimular. ¿Quién miente?</p><b>Cada uno con su celular</b></a>
+    <a class="mim" href="mimica.html"><div class="art" aria-hidden="true"><svg viewBox="0 0 130 96" width="130" height="96" fill="none" stroke="#1d2b53" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><circle cx="62" cy="18" r="13" fill="#c62b12" stroke="none"/><path d="M62 40v24M62 44 34 28 22 8M62 44l30 10 22-18M62 64 44 90M62 64l24 8 2 20"/></svg></div><h2>Dígalo con mímica</h2><p>Uno actúa sin hablar y su equipo adivina todas las que puede.</p><b>Un solo celular, por equipos</b></a>
     <a class="tema" href="cancion.html"><div class="art" aria-hidden="true"><i style="height:28px"></i><i style="height:60px"></i><i style="height:92px"></i><i style="height:46px"></i><i style="height:76px"></i><i style="height:34px"></i><i style="height:64px"></i><i style="height:20px"></i></div><h2>¿Qué canción es?</h2><p>Un segundo de música y el reloj en contra. Si no la sabés, te la roban.</p><b>Un solo celular, el del DJ</b></a>
   </nav>
   <h2 class="sub">Para anotar</h2>
