@@ -75,6 +75,8 @@ details p{margin:8px 0 0}summary{font-weight:700;cursor:pointer;min-height:44px;
 #clock.on #play{background:var(--ink);color:#fff;border-color:#fff}#clock.low #play{background:var(--low);color:#fff;border-color:#fff}
 #redo{width:52px;height:52px;padding:0;border-radius:50%;border:3px solid var(--ink);box-shadow:0 4px 12px rgb(0 0 0/.3)}#redo svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 #codeBox{border:3px dashed var(--ink);border-radius:18px;padding:12px 16px;margin:0 0 12px;font-size:15px}#codeBox>*{display:block}#codeText{font-size:40px;line-height:1.15;font-weight:900;letter-spacing:.06em;font-variant-numeric:tabular-nums}#codeBox strong{white-space:nowrap}
+#codeBox .codeRow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:4px 0 8px}#qrOpen{display:inline-flex;align-items:center;gap:8px;padding:8px 16px}#qrOpen svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4}
+#qr{width:min(94vw,420px);max-width:none;padding:18px;text-align:center}#qr h2{margin:0 0 10px;font-size:22px}#qrPic{background:#fff}#qrPic svg{display:block;width:100%;height:auto;max-height:58vh}#qr b{display:block;font-size:30px;font-weight:900;letter-spacing:.06em;margin:8px 0 2px}#qr p{margin:0 0 14px}#qr button{width:100%}
 #notes{display:block;width:100%;min-height:104px;resize:vertical;border:3px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);font:inherit;padding:10px 14px;margin:6px 0 4px}
 #pick .guess{padding:0 0 10px}#pick .guess>div{display:flex;align-items:center;gap:10px}#pick .guess label{flex:1}
 #pick .guess input.said{width:150px;height:auto;min-height:46px;font-size:17px;padding:6px 10px;flex:none;border:3px solid var(--ink)}
@@ -145,7 +147,7 @@ dialog::backdrop{background:rgb(20 12 35/.75)}
     <label for="notes">Mis apuntes</label>
     <textarea id="notes" rows="3" maxlength="2000" placeholder="Ej.: puedo votar, no puedo jubilarme" aria-describedby="priv"></textarea>
     <p id="priv" style="font-size:14px">Solo los ves vos. Se borran al empezar otra ronda.</p>
-    <div id="codeBox" hidden><span>Código para entrar</span><b id="codeText"></b><span>Se escribe en <strong>otraronda.vercel.app</strong></span></div>
+    <div id="codeBox" hidden><span>Código para entrar</span><div class="codeRow"><b id="codeText"></b><button id="qrOpen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM18 18h3v3h-3z"/></svg>Mostrar QR</button></div><span>Se escribe en <strong>otraronda.vercel.app</strong></span></div>
     <div class="row"><button id="share">Invitar por WhatsApp</button><button id="copy" class="soft">Copiar link</button></div>
     <h2 id="count"></h2>
     <p id="how" hidden>Tocá una tarjeta, o mantenela apretada, para darla vuelta.</p>
@@ -168,6 +170,7 @@ dialog::backdrop{background:rgb(20 12 35/.75)}
 
 <dialog id="end"><form method="dialog"><p id="endQ" style="font-size:20px;font-weight:700;margin-bottom:4px"></p><p id="endP"></p><div id="pick"></div><fieldset class="modes" id="endMode"></fieldset><div class="row"><button type="button" class="soft" id="endNo">Cancelar</button><button type="button" id="endYes"></button></div></form></dialog>
 <dialog id="results"><p id="resQ" style="font-size:20px;font-weight:700;margin-bottom:4px"></p><ol id="score"></ol><div class="row"><button id="resOk">Entendido</button></div></dialog>
+<dialog id="qr" aria-labelledby="qrT"><h2 id="qrT">Escaneá y entrá</h2><div id="qrPic"></div><b id="qrCode"></b><p id="qrWho" role="status"></p><button id="qrClose">Listo</button></dialog>
 <dialog id="note"><p id="noteText" style="font-size:20px;font-weight:700"></p><div class="row"><button id="ok">Entendido</button></div></dialog>
 
 <script src="stats.js"></script>
@@ -464,7 +467,9 @@ function net(){ const ok = clients.some(c => c.connected); $('net').textContent 
 
 function live(){ return Object.entries(players).filter(([, p]) => !p.out).sort((a, b) => a[1].name.localeCompare(b[1].name)); }
 
+function qrCount(){ const n = live().length; $('qrWho').textContent = n > 1 ? 'Ya son ' + n + ' en la sala.' : 'Todavía no entró nadie más.'; }
 function draw(){
+  if ($('qr').open) qrCount();
   const others = live().filter(([id]) => !me || id !== me.id);
   if (!me){
     $('who').hidden = !others.length;
@@ -766,6 +771,18 @@ $('no').onclick = () => $('dlg').close();
 $('more').onclick = idea;
 const copy = async () => { try { await navigator.clipboard.writeText(link()); toast('Link copiado'); } catch { toast(link()); } };
 $('copy').onclick = copy;
+// El QR se dibuja en el celular: el link de la sala no pasa por ningún servicio.
+let qrLib;
+const loadQr = () => qrLib ||= new Promise((ok, no) => { const e = document.createElement('script'); e.src = 'qr.js'; e.onload = ok; e.onerror = () => { qrLib = null; e.remove(); no(); }; document.head.append(e); });
+$('qrOpen').onclick = async () => {
+  try { await loadQr(); } catch { return toast('No se pudo armar el QR. Pasales el código.'); }
+  const q = qrcode(0, 'M'); q.addData(link()); q.make();
+  const n = q.getModuleCount(); let d = '';
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) d += `M${x + 4} ${y + 4}h1v1h-1z`;
+  $('qrPic').innerHTML = `<svg viewBox="0 0 ${n + 8} ${n + 8}" shape-rendering="crispEdges" role="img" aria-label="Código QR de la sala"><path fill="#fff" d="M0 0h${n + 8}v${n + 8}H0z"/><path d="${d}"/></svg>`;
+  $('qrCode').textContent = pretty(code); qrCount(); $('qr').showModal(); medir('qr', { juego:cfg.m });
+};
+$('qrClose').onclick = () => $('qr').close();
 $('share').onclick = () => {
   medir('invitar', { juego:cfg.m });
   const text = cfg.m === 'impostor' ? 'Jugamos a El impostor. Entrá a la sala:\n' + link() : M().title + ' Entrá a la sala, todos van a ver ' + M().yours + ' menos vos:\n' + link();
