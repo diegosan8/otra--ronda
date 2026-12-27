@@ -1,0 +1,33 @@
+/* Estilo de las páginas que explican los juegos. */
+:root{--bg:#fff1d6;--ink:#241038;--btn:#241038;--txt:#fff;--caja:#fff}
+.edad{--bg:#ffd23f;--ink:#23103d;--btn:#23103d}
+.plata{--bg:#63e2a4;--ink:#08301f;--btn:#08301f}
+.quien{--bg:#ff9db5;--ink:#470d2a;--btn:#470d2a}
+.imp{--bg:#ff8a3d;--ink:#331100;--btn:#331100}
+.previas{--bg:#241038;--ink:#fff1d6;--btn:#ff3d7f;--txt:#241038;--caja:#38204f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:660px;margin:auto;padding:24px 18px 56px}
+a{color:inherit}
+.volver{display:inline-flex;align-items:center;min-height:44px;font-weight:900;letter-spacing:-.02em;font-size:20px}
+.art{height:96px;display:flex;align-items:center;gap:10px;margin:18px 0 0}
+.c{width:68px;height:88px;border-radius:14px;border:4px solid #fff;background:repeating-linear-gradient(45deg,#23103d 0 7px,#35205a 7px 14px);color:#ffd23f;display:grid;place-items:center;font-size:32px;font-weight:900}
+.c.up{background:#fff;color:#e0185f;transform:rotate(6deg)}
+.bill{width:118px;height:62px;border-radius:10px;background:#08301f;color:#63e2a4;display:grid;place-items:center;font-size:26px;font-weight:900;outline:2px solid #63e2a4;outline-offset:-7px}
+.bill+.bill{margin-left:-62px;transform:rotate(-9deg) translateY(-6px);background:#fff;color:#0a6b45;outline-color:#0a6b45}
+h1{font-size:clamp(40px,11.5vw,68px);line-height:.98;letter-spacing:-.04em;font-weight:900;margin:18px 0 16px;text-wrap:balance}
+h2{font-size:29px;line-height:1.1;letter-spacing:-.025em;font-weight:900;margin:44px 0 10px;text-wrap:balance}
+h3{font-size:20px;line-height:1.25;margin:26px 0 4px}
+p{margin:0 0 14px}.lead{font-size:20px;line-height:1.45}
+ol,ul{margin:0 0 14px;padding-left:24px}li{margin-bottom:8px}
+.jugar{display:inline-flex;align-items:center;min-height:58px;padding:12px 26px;margin:6px 0 4px;border-radius:16px;background:var(--btn);color:var(--txt);font-size:20px;font-weight:800;text-decoration:none;touch-action:manipulation}
+.jugar:active{transform:scale(.98)}:focus-visible{outline:4px solid var(--ink);outline-offset:4px;border-radius:6px}.jugar:focus-visible{border-radius:16px}
+.nota{font-size:16px}
+.tabla{overflow-x:auto;background:var(--caja);border-radius:18px;margin:0 0 14px}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.35}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+tr:last-child td,tr:last-child th{border-bottom:0}
+@media (max-width:480px){.justa table{font-size:15px}.justa th,.justa td{padding:11px 7px}.justa tr>:first-child{padding-left:14px}}
+.mas{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px}.mas li{margin:0}
+.mas a{display:inline-flex;align-items:center;min-height:46px;padding:8px 16px;border-radius:14px;background:var(--caja);font-weight:700;font-size:16px;text-decoration:none}
+.pie{margin-top:36px;font-size:15px}

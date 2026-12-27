@@ -7,13 +7,16 @@
 // La dirección anterior lleva a la nueva.
 if (/\.github\.io$/.test(location.hostname)) location.replace('https://otraronda.vercel.app/' + location.pathname.split('/').slice(2).join('/') + location.search + location.hash);
 </script>
-<title>Dígalo con mímica | Otra ronda</title>
-<meta name="description" content="Dígalo con mímica por equipos, con categorías, lista propia y reloj. Un solo celular para todos.">
+<title>Dígalo con mímica online: palabras, películas y reloj | Otra ronda</title>
+<meta name="description" content="Dígalo con mímica gratis desde un solo celular: unas 900 palabras y películas, lista propia, reloj y puntos por equipo. Para juntadas, previas y cumpleaños.">
+<link rel="canonical" href="https://otraronda.vercel.app/mimica.html">
 <meta name="theme-color" content="#fff1d6">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icono.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Otra ronda">
+<meta property="og:locale" content="es_AR">
+<meta property="og:url" content="https://otraronda.vercel.app/mimica.html">
 <meta property="og:title" content="Dígalo con mímica">
 <meta property="og:description" content="Por equipos, sin hablar y con el reloj en contra.">
 <meta property="og:image" content="https://otraronda.vercel.app/compartir.png">
@@ -21,6 +24,7 @@ if (/\.github\.io$/.test(location.hostname)) location.replace('https://otraronda
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Otra ronda, juegos para jugar con amigos">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://otraronda.vercel.app/#sitio","name":"Otra ronda","url":"https://otraronda.vercel.app/","inLanguage":"es-AR"},{"@type":"WebApplication","name":"Dígalo con mímica","url":"https://otraronda.vercel.app/mimica.html","description":"Dígalo con mímica gratis desde un solo celular: unas 900 palabras y películas, lista propia, reloj y puntos por equipo. Para juntadas, previas y cumpleaños.","applicationCategory":"GameApplication","operatingSystem":"Cualquiera, desde el navegador","inLanguage":"es-AR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"ARS"},"isPartOf":{"@id":"https://otraronda.vercel.app/#sitio"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Otra ronda","item":"https://otraronda.vercel.app/"},{"@type":"ListItem","position":2,"name":"Dígalo con mímica","item":"https://otraronda.vercel.app/mimica.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cuántos hacen falta para jugar a Dígalo con mímica?","acceptedAnswer":{"@type":"Answer","text":"Al menos 4, para armar dos equipos de dos. Se pueden armar hasta 6 equipos."}},{"@type":"Question","name":"¿Qué está prohibido?","acceptedAnswer":{"@type":"Answer","text":"Hablar, hacer sonidos, mover los labios y señalar objetos que estén a la vista. Lo demás lo decide la mesa."}},{"@type":"Question","name":"¿Se pueden usar palabras propias?","acceptedAnswer":{"@type":"Answer","text":"Sí. Eligen «Lista propia» y escriben una por renglón: anécdotas, parientes, lo que quieran."}}]}]}</script>
 <style>
 :root{color-scheme:light;--bg:#fff1d6;--ink:#1d2b53;--red:#c62b12}
 *{box-sizing:border-box;min-width:0}
@@ -57,6 +61,7 @@ textarea{display:block;min-height:120px;resize:vertical;margin:6px 0 8px}label{f
 #clock span{font-size:28px;line-height:1;font-weight:900;font-variant-numeric:tabular-nums}#clock svg{width:24px;height:24px;fill:currentColor}
 .msg{font-weight:700}
 dialog{border:0;border-radius:22px;padding:22px;width:min(92vw,360px);color:var(--ink)}dialog::backdrop{background:rgb(15 20 45/.72)}dialog p{font-size:20px;font-weight:700}
+.guia{margin:40px 0 32px}.guia h2{font-size:26px;line-height:1.1;letter-spacing:-.02em;font-weight:900;margin:32px 0 10px}.guia h3{font-size:18px;margin:20px 0 4px}.guia ul{margin:0 0 14px;padding-left:22px}.guia li{margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -77,6 +82,26 @@ dialog{border:0;border-radius:22px;padding:22px;width:min(92vw,360px);color:var(
     <p class="msg" id="msg" role="alert" hidden style="margin-top:14px"></p>
     <button class="main" id="begin" style="margin-top:20px"></button>
     <p style="margin-top:20px"><a href="./">Ver los otros juegos</a></p>
+    <div class="guia">
+      <h2>Señas que conviene acordar antes</h2>
+      <ul>
+        <li><strong>Cuántas palabras son:</strong> mostrá esa cantidad de dedos.</li>
+        <li><strong>Película:</strong> girá una manivela al lado de la cara, como una cámara vieja.</li>
+        <li><strong>Suena parecido a:</strong> tocate la oreja.</li>
+        <li><strong>Más larga o más corta:</strong> separá o juntá las manos.</li>
+        <li><strong>Vas bien:</strong> señalá al que se acercó y pedile más con la mano.</li>
+      </ul>
+      <h2>De dónde salen las palabras</h2>
+      <p>Hay unas 900 en 18 categorías: películas y series, acciones, trabajos, deportes, objetos, lugares, comidas, famosos, personajes y animales, entre otras. Para empezar, las acciones y los animales son más fáciles que las películas.</p>
+      <h2>Preguntas frecuentes</h2>
+  <h3>¿Cuántos hacen falta para jugar a Dígalo con mímica?</h3>
+  <p>Al menos 4, para armar dos equipos de dos. Se pueden armar hasta 6 equipos.</p>
+  <h3>¿Qué está prohibido?</h3>
+  <p>Hablar, hacer sonidos, mover los labios y señalar objetos que estén a la vista. Lo demás lo decide la mesa.</p>
+  <h3>¿Se pueden usar palabras propias?</h3>
+  <p>Sí. Eligen «Lista propia» y escriben una por renglón: anécdotas, parientes, lo que quieran.</p>
+      <p>Si cada uno tiene su celular, prueben <a href="impostor.html">El impostor</a>. Y si dudan, hay una <a href="juegos-para-juntadas.html">guía de juegos para juntadas</a>.</p>
+    </div>
     <p style="font-size:15px"><a href="privacidad.html">Privacidad y condiciones</a></p>
   </section>
 

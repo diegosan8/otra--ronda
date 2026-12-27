@@ -7,20 +7,24 @@
 // La dirección anterior lleva a la nueva, sin perder la sala.
 if (/\.github\.io$/.test(location.hostname)) location.replace('https://otraronda.vercel.app/' + location.pathname.split('/').slice(2).join('/') + location.search + location.hash);
 </script>
-<title>Otra ronda</title>
-<meta name="description" content="Juegos para jugar con amigos: el impostor, dígalo con mímica, quién soy, qué edad tengo, cuánta plata tengo y qué canción es. Con anotador de truco y generala.">
+<title>Juegos para jugar con amigos en juntadas y previas | Otra ronda</title>
+<meta name="description" content="Juegos en grupo para juntadas y previas: El impostor, ¿Quién soy?, mímica, adivinar la canción y más. Gratis, desde el celular, sin descargar ni registrarse.">
+<link rel="canonical" href="https://otraronda.vercel.app/">
 <meta name="theme-color" content="#241038">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icono.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Otra ronda">
-<meta property="og:title" content="Otra ronda">
+<meta property="og:locale" content="es_AR">
+<meta property="og:url" content="https://otraronda.vercel.app/">
+<meta property="og:title" content="Otra ronda: juegos para juntadas y previas">
 <meta property="og:description" content="Juegos para jugar con amigos. Gratis y sin registrarse.">
 <meta property="og:image" content="https://otraronda.vercel.app/compartir.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Otra ronda, juegos para jugar con amigos">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://otraronda.vercel.app/#sitio","name":"Otra ronda","url":"https://otraronda.vercel.app/","inLanguage":"es-AR","description":"Juegos en grupo para juntadas y previas: El impostor, ¿Quién soy?, mímica, adivinar la canción y más. Gratis, desde el celular, sin descargar ni registrarse.","alternateName":"Otra ronda, juegos para jugar con amigos"},{"@type":"WebApplication","name":"Otra ronda","url":"https://otraronda.vercel.app/","description":"Juegos en grupo para juntadas y previas: El impostor, ¿Quién soy?, mímica, adivinar la canción y más. Gratis, desde el celular, sin descargar ni registrarse.","applicationCategory":"GameApplication","operatingSystem":"Cualquiera, desde el navegador","inLanguage":"es-AR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"ARS"},"isPartOf":{"@id":"https://otraronda.vercel.app/#sitio"}},{"@type":"ItemList","name":"Juegos de Otra ronda","itemListElement":[{"@type":"ListItem","position":1,"name":"El impostor","url":"https://otraronda.vercel.app/impostor.html"},{"@type":"ListItem","position":2,"name":"¿Quién soy?","url":"https://otraronda.vercel.app/quien-soy.html"},{"@type":"ListItem","position":3,"name":"¿Qué edad tengo?","url":"https://otraronda.vercel.app/que-edad-tengo.html"},{"@type":"ListItem","position":4,"name":"¿Cuánta plata tengo?","url":"https://otraronda.vercel.app/cuanta-plata-tengo.html"},{"@type":"ListItem","position":5,"name":"Dígalo con mímica","url":"https://otraronda.vercel.app/mimica.html"},{"@type":"ListItem","position":6,"name":"¿Qué canción es?","url":"https://otraronda.vercel.app/cancion.html"},{"@type":"ListItem","position":7,"name":"Anotador de truco","url":"https://otraronda.vercel.app/truco.html"},{"@type":"ListItem","position":8,"name":"Anotador de generala","url":"https://otraronda.vercel.app/generala.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Hay que descargar una app o registrarse?","acceptedAnswer":{"@type":"Answer","text":"No. Se abre en el navegador del celular, es gratis y no pide mail ni teléfono."}},{"@type":"Question","name":"¿Todos necesitan un celular?","acceptedAnswer":{"@type":"Answer","text":"Para El impostor, ¿Quién soy?, ¿Qué edad tengo? y ¿Cuánta plata tengo?, sí. Para mímica, adivinar la canción y los anotadores alcanza con uno."}},{"@type":"Question","name":"¿Cómo entran los demás a la sala?","acceptedAnswer":{"@type":"Answer","text":"Con el link por WhatsApp, escaneando el QR o escribiendo el código de 6 caracteres en esta página."}},{"@type":"Question","name":"¿Se puede jugar por videollamada?","acceptedAnswer":{"@type":"Answer","text":"Sí. Los cuatro juegos de sala andan igual estando lejos, porque cada uno mira su propia pantalla."}}]}]}</script>
 <script>
 // Los links de salas anteriores apuntaban al inicio: siguen a la sala.
 if (/^#[a-z0-9]{6,20}$/.test(location.hash)) location.replace('sala.html' + location.hash);
@@ -61,6 +65,8 @@ a b{align-self:flex-start;border-radius:12px;padding:8px 14px;font-size:15px}
 #share svg{position:static;width:22px;opacity:1;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 #share:active{transform:scale(.98)}#share:focus-visible{outline:4px solid var(--cream);outline-offset:4px}#said:empty{display:none}#said{margin-top:10px;font-size:16px}
 .legal{margin:36px 0 0;font-size:15px}.legal a{display:inline;padding:0;min-height:0;border-radius:4px;color:inherit;text-decoration:underline}
+.guia{max-width:640px;margin-top:56px}.guia h2{font-size:32px;line-height:1.05;margin:40px 0 12px}.guia h3{font-size:19px;margin:24px 0 4px}.guia p,.guia ul{margin:0 0 14px}.guia ul{padding-left:22px}.guia li{margin-bottom:8px}
+.guia a{display:inline;padding:0;min-height:0;border-radius:4px;color:inherit;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -68,7 +74,7 @@ a b{align-self:flex-start;border-radius:12px;padding:8px 14px;font-size:15px}
   <header>
     <svg viewBox="0 0 400 400" fill="none" aria-hidden="true"><g stroke="#e0185f"><circle cx="215" cy="180" r="128" stroke-width="15"/><circle cx="215" cy="180" r="112" stroke-width="2.5"/></g><g stroke="#ff8a3d"><circle cx="110" cy="285" r="88" stroke-width="9" stroke-dasharray="430 40 60 24"/><circle cx="110" cy="285" r="78" stroke-width="2"/></g></svg>
     <h1>Otra<br>ronda</h1>
-    <p>Juegos para la mesa, con amigos y sin registrarse.</p>
+    <p>Juegos en grupo para juntadas y previas, gratis y sin registrarse.</p>
     <button id="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"/></svg>Mandala al grupo</button>
     <p id="said" role="status"></p>
   </header>
@@ -90,6 +96,25 @@ a b{align-self:flex-start;border-radius:12px;padding:8px 14px;font-size:15px}
     <a class="truco" href="truco.html"><svg viewBox="0 0 132 60" aria-hidden="true"><g stroke="#f0b45c" stroke-width="5" stroke-linecap="round"><path d="M8 52V10M10 8H52M52 10V52M50 52H10M14 46 46 14M80 52V10M82 8H124"/></g><g fill="#fff3dc"><circle cx="8" cy="10" r="5"/><circle cx="52" cy="8" r="5"/><circle cx="52" cy="52" r="5"/><circle cx="10" cy="52" r="5"/><circle cx="46" cy="14" r="5"/><circle cx="80" cy="10" r="5"/><circle cx="124" cy="8" r="5"/></g></svg><h2>Truco</h2><p>A 15 o a 30, con fosforitos, malas y buenas.</p></a>
     <a class="gen" href="generala.html"><svg viewBox="0 0 132 60" aria-hidden="true"><g fill="#fff"><rect x="4" y="6" width="50" height="50" rx="11"/><rect x="70" y="4" width="50" height="50" rx="11" transform="rotate(9 95 29)"/></g><g fill="#1f1147"><circle cx="17" cy="19" r="5"/><circle cx="41" cy="19" r="5"/><circle cx="29" cy="31" r="5"/><circle cx="17" cy="43" r="5"/><circle cx="41" cy="43" r="5"/><circle cx="84" cy="15" r="5"/><circle cx="96" cy="29" r="5"/><circle cx="107" cy="43" r="5"/></g></svg><h2>Generala</h2><p>La planilla completa, con servidas y tachados.</p></a>
   </nav>
+  <section class="guia">
+    <h2>Juegos en grupo para juntadas y previas</h2>
+    <p>Otra ronda reúne seis juegos para jugar con amigos y dos anotadores, hechos en Argentina. Se abren en el celular, en el momento, y las reglas se explican en un minuto.</p>
+    <ul>
+      <li><strong>Van a salir y hay poco tiempo:</strong> <a href="juegos-para-previas.html">juegos para la previa</a>, con rondas cortas.</li>
+      <li><strong>Se quedan un rato largo:</strong> <a href="juegos-para-juntadas.html">juegos para juntadas</a>, con una tabla para elegir según cuántos son.</li>
+    </ul>
+    <h3>Cómo se juega a cada uno</h3>
+    <p><a href="impostor.html">El impostor</a>, <a href="quien-soy.html">¿Quién soy?</a>, <a href="que-edad-tengo.html">¿Qué edad tengo?</a>, <a href="cuanta-plata-tengo.html">¿Cuánta plata tengo?</a>, <a href="mimica.html">Dígalo con mímica</a> y <a href="cancion.html">¿Qué canción es?</a></p>
+    <h2>Preguntas frecuentes</h2>
+  <h3>¿Hay que descargar una app o registrarse?</h3>
+  <p>No. Se abre en el navegador del celular, es gratis y no pide mail ni teléfono.</p>
+  <h3>¿Todos necesitan un celular?</h3>
+  <p>Para El impostor, ¿Quién soy?, ¿Qué edad tengo? y ¿Cuánta plata tengo?, sí. Para mímica, adivinar la canción y los anotadores alcanza con uno.</p>
+  <h3>¿Cómo entran los demás a la sala?</h3>
+  <p>Con el link por WhatsApp, escaneando el QR o escribiendo el código de 6 caracteres en esta página.</p>
+  <h3>¿Se puede jugar por videollamada?</h3>
+  <p>Sí. Los cuatro juegos de sala andan igual estando lejos, porque cada uno mira su propia pantalla.</p>
+  </section>
   <p class="legal"><span id="aviso" hidden>Usamos Google Analytics, con cookies, para contar visitas y partidas. No guardamos nombres ni lo que escriben. </span><a href="privacidad.html">Privacidad y condiciones</a></p>
 </main>
 <script src="stats.js"></script>

@@ -129,6 +129,7 @@ dialog::backdrop{background:rgb(20 12 35/.75)}
       <button class="main" id="go">Crear sala</button>
     </form>
     <p id="haveCode" style="margin-top:20px"><a href="./#entrar-a-sala" style="color:inherit">Tengo un código de sala</a></p>
+    <p id="reglas" style="margin-top:20px"><a href="que-edad-tengo.html" style="color:inherit">Cómo se juega</a></p>
     <p id="other" style="margin-top:20px"><a href="./" style="color:inherit">Ver los otros juegos</a></p>
     <p style="margin-top:20px;font-size:15px"><a href="privacidad.html" style="color:inherit">Privacidad y condiciones</a></p>
   </section>
@@ -619,6 +620,7 @@ function paintMode(){
   $('title').textContent = m.title; document.title = m.title + ' | Otra ronda';
   $('intro').textContent = k === 'impostor' ? 'Todos reciben la misma palabra, menos el impostor. Cada uno da una pista y después votan quién miente. De 3 jugadores en adelante.' : 'Te toca ' + m.got + (k === 'quien' ? '. Todos lo ven, menos vos. Hacé preguntas de sí o no y adivinalo.' : (k === 'edad' ? ' entre 1 y 105 años' : '') + '. Todos la ven, menos vos. Preguntá qué podés hacer y adivinala.');
   $('notes').placeholder = m.note;
+  $('reglas').firstChild.href = { edad:'que-edad-tengo', plata:'cuanta-plata-tengo', quien:'quien-soy', impostor:'impostor' }[k] + '.html';
   if (code && deckOf !== k) idea();
 }
 const asked = (location.search.match(/[?&]juego=(edad|plata|quien|impostor)\b/) || [])[1] || 'edad';
@@ -629,7 +631,7 @@ Object.assign(homePick, picker($('homeMode'), k => { homePick.mode = k; paintMod
 const endPick = picker($('endMode'));
 homePick.legend('¿A qué juegan?'); endPick.legend('Próxima ronda');
 homePick.set({ ...cfg, m:asked });
-function screen(){ $('homeMode').hidden = $('other').hidden = $('haveCode').hidden = !!code; $('codeBox').hidden = code.length !== 6; $('codeText').textContent = pretty(code); paintMode(); $('home').hidden = !!me; $('room').hidden = !me; $('go').textContent = code ? 'Entrar a la sala' : 'Crear sala'; draw(); run(); }
+function screen(){ $('homeMode').hidden = $('other').hidden = $('reglas').hidden = $('haveCode').hidden = !!code; $('codeBox').hidden = code.length !== 6; $('codeText').textContent = pretty(code); paintMode(); $('home').hidden = !!me; $('room').hidden = !me; $('go').textContent = code ? 'Entrar a la sala' : 'Crear sala'; draw(); run(); }
 function remove(id){ const p = players[id]; players[id] = { ...p, v:p.v + 1, out:true }; save(); send(); draw(); }
 function toast(t){ $('toast').textContent = t; $('toast').hidden = false; clearTimeout(timer); timer = setTimeout(() => $('toast').hidden = true, 3000); }
 function ask(t, fn){ $('q').textContent = t; $('yes').onclick = () => { $('dlg').close(); fn(); }; $('dlg').showModal(); }

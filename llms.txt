@@ -1,0 +1,22 @@
+# Otra ronda
+
+> Juegos en grupo para juntadas y previas con amigos. Gratis, en español rioplatense, desde el navegador del celular, sin descargar ni registrarse.
+
+## Juegos
+
+- [El impostor](https://otraronda.vercel.app/impostor.html): Jugá a El impostor gratis con amigos, cada uno desde su celular. Todos reciben la misma palabra menos uno, que tiene que disimular. De 3 jugadores en adelante.
+- [¿Quién soy?](https://otraronda.vercel.app/quien-soy.html): El juego del papelito en la frente, desde el celular: todos ven tu personaje menos vos. Más de 500 personajes o tu propia lista. Gratis y sin registrarse.
+- [¿Qué edad tengo?](https://otraronda.vercel.app/que-edad-tengo.html): Te toca una edad entre 1 y 105 años y la ven todos menos vos. Preguntá «¿a esta edad puedo…?» y adivinala. Juego gratis para grupos, desde el celular.
+- [¿Cuánta plata tengo?](https://otraronda.vercel.app/cuanta-plata-tengo.html): Te toca una cantidad de plata que ven todos menos vos. Preguntá qué te podés comprar y acercate lo más posible. Juego gratis para jugar con amigos.
+- [Dígalo con mímica](https://otraronda.vercel.app/mimica.html): Dígalo con mímica gratis desde un solo celular: unas 900 palabras y películas, lista propia, reloj y puntos por equipo. Para juntadas, previas y cumpleaños.
+- [¿Qué canción es?](https://otraronda.vercel.app/cancion.html): Juego de adivinar la canción con un segundo de música: rock nacional, cumbia, reggaetón, los 80 y más. Gratis, desde un solo celular, para jugar con amigos.
+
+## Anotadores
+
+- [Anotador de truco](https://otraronda.vercel.app/truco.html): Anotador de truco gratis para el celular: a 15 o a 30, con fosforitos, malas y buenas. Guarda el partido y cuenta las revanchas. Sin descargar nada.
+- [Anotador de generala](https://otraronda.vercel.app/generala.html): Anotador de generala gratis para el celular: planilla para todos los jugadores, con servidas, tachados, doble generala y totales. Sin descargar nada.
+
+## Guías para elegir
+
+- [Juegos para juntadas](https://otraronda.vercel.app/juegos-para-juntadas.html): Qué jugar en una juntada según cuántos son y cuántos celulares hay: El impostor, ¿Quién soy?, mímica, adivinar la canción, truco y generala. Todo gratis.
+- [Juegos para previas](https://otraronda.vercel.app/juegos-para-previas.html): Juegos cortos para la previa con amigos, sin cartas ni tablero: El impostor, adivinar la canción, mímica y más. Gratis, desde el celular y sin descargar nada.

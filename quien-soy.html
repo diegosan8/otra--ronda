@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+if (/\.github\.io$/.test(location.hostname)) location.replace('https://otraronda.vercel.app/quien-soy.html');
+</script>
+<title>¿Quién soy? Juego online para adivinar el personaje | Otra ronda</title>
+<meta name="description" content="El juego del papelito en la frente, desde el celular: todos ven tu personaje menos vos. Más de 500 personajes o tu propia lista. Gratis y sin registrarse.">
+<link rel="canonical" href="https://otraronda.vercel.app/quien-soy.html">
+<meta name="theme-color" content="#ff9db5">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icono.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Otra ronda">
+<meta property="og:locale" content="es_AR">
+<meta property="og:url" content="https://otraronda.vercel.app/quien-soy.html">
+<meta property="og:title" content="¿Quién soy?">
+<meta property="og:description" content="El juego del papelito en la frente, desde el celular: todos ven tu personaje menos vos. Más de 500 personajes o tu propia lista. Gratis y sin registrarse.">
+<meta property="og:image" content="https://otraronda.vercel.app/compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Otra ronda, juegos para jugar con amigos">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://otraronda.vercel.app/#sitio","name":"Otra ronda","url":"https://otraronda.vercel.app/","inLanguage":"es-AR"},{"@type":"WebApplication","name":"¿Quién soy?","url":"https://otraronda.vercel.app/quien-soy.html","description":"El juego del papelito en la frente, desde el celular: todos ven tu personaje menos vos. Más de 500 personajes o tu propia lista. Gratis y sin registrarse.","applicationCategory":"GameApplication","operatingSystem":"Cualquiera, desde el navegador","inLanguage":"es-AR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"ARS"},"isPartOf":{"@id":"https://otraronda.vercel.app/#sitio"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Otra ronda","item":"https://otraronda.vercel.app/"},{"@type":"ListItem","position":2,"name":"¿Quién soy?","item":"https://otraronda.vercel.app/quien-soy.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cuántos pueden jugar?","acceptedAnswer":{"@type":"Answer","text":"Desde 2 personas y sin un máximo fijo. Con más de 8 los turnos se hacen largos: conviene bajar los segundos del reloj o dividirse en dos salas."}},{"@type":"Question","name":"¿Qué necesito para jugar?","acceptedAnswer":{"@type":"Answer","text":"Un celular con internet por persona. No hacen falta papelitos, cinta ni lapicera."}},{"@type":"Question","name":"¿Sirve para jugar con chicos?","acceptedAnswer":{"@type":"Answer","text":"Sí. Elijan categorías que conozcan, como dibujos y superhéroes o animales, o armen una lista con gente de la familia."}},{"@type":"Question","name":"¿Qué pasa si miro mi personaje?","acceptedAnswer":{"@type":"Answer","text":"La sala les avisa a todos y no jugás hasta la ronda siguiente."}}]}]}</script>
+<link rel="stylesheet" href="guia.css">
+</head>
+<body class="quien">
+<main>
+  <a class="volver" href="./">Otra ronda</a>
+  <div class="art" aria-hidden="true"><svg viewBox="0 0 92 96" width="92" height="96"><circle cx="46" cy="52" r="42" fill="#470d2a"/><g fill="#ff9db5"><circle cx="32" cy="58" r="5"/><circle cx="60" cy="58" r="5"/></g><path d="M34 74q12 9 24 0" stroke="#ff9db5" stroke-width="5" stroke-linecap="round" fill="none"/><g transform="rotate(-5 46 26)"><rect x="12" y="8" width="68" height="34" rx="6" fill="#fff"/><text x="46" y="35" text-anchor="middle" font-size="29" font-weight="900" font-family="system-ui,sans-serif" fill="#a3123f">?</text></g></svg></div>
+  <h1>¿Quién soy?</h1>
+<p class="lead">Es el juego del papelito en la frente, pero con el celular. A cada uno le toca un personaje que ven todos menos él. Hacés preguntas de sí o no hasta descubrir quién sos.</p>
+  <a class="jugar" href="sala.html?juego=quien">Crear una sala</a>
+  <p class="nota">Gratis, desde el navegador del celular. No hay que descargar nada ni registrarse.</p>
+  <h2>Cómo se juega</h2>
+  <ol>
+    <li>Uno crea la sala: pone su nombre y elige el juego. Queda como admin.</li>
+    <li>Los demás entran con el link, el QR o el código de 6 caracteres.</li>
+    <li>A cada jugador le toca un personaje al azar. En tu pantalla ves los de los demás; el tuyo queda tapado.</li>
+    <li>Por turno, preguntás algo que se conteste con sí o con no. El reloj viene en 60 segundos y se puede cambiar.</li>
+    <li>Cuando creés que lo sabés, arriesgás. El admin marca quién acertó y arranca otra ronda con personajes nuevos.</li>
+  </ol>
+
+  <h2>Preguntas para arrancar</h2>
+  <p>Conviene ir de lo general a lo particular. Primero descartá medio mundo y después afiná:</p>
+  <ul>
+    <li>¿Existo de verdad? ¿Soy una persona?</li>
+    <li>¿Estoy vivo? ¿Viví hace más de cien años?</li>
+    <li>¿Soy de Argentina? ¿Hago deporte? ¿Canto?</li>
+    <li>¿Me conoce mi abuela? ¿Me conocen los chicos?</li>
+    <li>¿Soy polémico? ¿Vendrías a comer un asado conmigo?</li>
+  </ul>
+  <p>Las respuestas se van juntando, así que anotalas: cada jugador tiene un espacio de apuntes que no ve nadie más.</p>
+
+  <h2>Los personajes</h2>
+  <p>Hay más de 500, repartidos en 11 categorías: fútbol, otros deportes, cantantes y bandas, política, famosos argentinos, cine internacional, dibujos y superhéroes, personajes de ficción, historia, ciencia y arte, y animales.</p>
+  <p>La lista propia suele ser lo mejor de la noche: carguen al tío, a la profe de matemática o al amigo que faltó. Si te toca alguien que los demás no conocen, podés pedir otro personaje.</p>
+
+  <h2>Preguntas frecuentes</h2>
+  <h3>¿Cuántos pueden jugar?</h3>
+  <p>Desde 2 personas y sin un máximo fijo. Con más de 8 los turnos se hacen largos: conviene bajar los segundos del reloj o dividirse en dos salas.</p>
+  <h3>¿Qué necesito para jugar?</h3>
+  <p>Un celular con internet por persona. No hacen falta papelitos, cinta ni lapicera.</p>
+  <h3>¿Sirve para jugar con chicos?</h3>
+  <p>Sí. Elijan categorías que conozcan, como dibujos y superhéroes o animales, o armen una lista con gente de la familia.</p>
+  <h3>¿Qué pasa si miro mi personaje?</h3>
+  <p>La sala les avisa a todos y no jugás hasta la ronda siguiente.</p>
+
+  <h2>Más para jugar</h2>
+  <ul class="mas"><li><a href="impostor.html">El impostor</a></li><li><a href="que-edad-tengo.html">¿Qué edad tengo?</a></li><li><a href="cuanta-plata-tengo.html">¿Cuánta plata tengo?</a></li><li><a href="mimica.html">Dígalo con mímica</a></li><li><a href="cancion.html">¿Qué canción es?</a></li><li><a href="truco.html">Anotador de truco</a></li><li><a href="generala.html">Anotador de generala</a></li><li><a href="juegos-para-juntadas.html">Juegos para juntadas</a></li><li><a href="juegos-para-previas.html">Juegos para previas</a></li></ul>
+  <p class="pie"><a href="privacidad.html">Privacidad y condiciones</a></p>
+</main>
+<script src="stats.js"></script>
+</body>
+</html>

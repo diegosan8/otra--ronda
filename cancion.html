@@ -7,13 +7,16 @@
 // La dirección anterior lleva a la nueva, sin perder la sala.
 if (/\.github\.io$/.test(location.hostname)) location.replace('https://otraronda.vercel.app/' + location.pathname.split('/').slice(2).join('/') + location.search + location.hash);
 </script>
-<title>¿Qué canción es? | Otra ronda</title>
-<meta name="description" content="Adiviná la canción con un segundo de música. Se juega desde el teléfono del DJ.">
+<title>Adivinar la canción: juego para jugar con amigos | Otra ronda</title>
+<meta name="description" content="Juego de adivinar la canción con un segundo de música: rock nacional, cumbia, reggaetón, los 80 y más. Gratis, desde un solo celular, para jugar con amigos.">
+<link rel="canonical" href="https://otraronda.vercel.app/cancion.html">
 <meta name="theme-color" content="#7cc4ff">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icono.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Otra ronda">
+<meta property="og:locale" content="es_AR">
+<meta property="og:url" content="https://otraronda.vercel.app/cancion.html">
 <meta property="og:title" content="¿Qué canción es?">
 <meta property="og:description" content="Un segundo de música y el reloj en contra.">
 <meta property="og:image" content="https://otraronda.vercel.app/compartir.png">
@@ -21,7 +24,7 @@ if (/\.github\.io$/.test(location.hostname)) location.replace('https://otraronda
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Otra ronda, juegos para jugar con amigos">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="robots" content="noindex">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://otraronda.vercel.app/#sitio","name":"Otra ronda","url":"https://otraronda.vercel.app/","inLanguage":"es-AR"},{"@type":"WebApplication","name":"¿Qué canción es?","url":"https://otraronda.vercel.app/cancion.html","description":"Juego de adivinar la canción con un segundo de música: rock nacional, cumbia, reggaetón, los 80 y más. Gratis, desde un solo celular, para jugar con amigos.","applicationCategory":"GameApplication","operatingSystem":"Cualquiera, desde el navegador","inLanguage":"es-AR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"ARS"},"isPartOf":{"@id":"https://otraronda.vercel.app/#sitio"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Otra ronda","item":"https://otraronda.vercel.app/"},{"@type":"ListItem","position":2,"name":"¿Qué canción es?","item":"https://otraronda.vercel.app/cancion.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué hace el DJ?","acceptedAnswer":{"@type":"Answer","text":"Tiene el celular, le da play a cada canción y ve la respuesta. Puede ser siempre el mismo, que no juega, o ir rotando."}},{"@type":"Question","name":"¿Qué música hay?","acceptedAnswer":{"@type":"Answer","text":"Rock nacional, cumbia, pop latino de los 2000, reggaetón viejo, los 80 en inglés, y los 90 y 2000 en inglés. También pueden pegar el link de una lista pública de YouTube o usar archivos de audio del teléfono."}},{"@type":"Question","name":"¿Se puede conectar a un parlante?","acceptedAnswer":{"@type":"Answer","text":"Sí, por Bluetooth o con cable, como cualquier audio del celular."}}]}]}</script>
 <style>
 :root{color-scheme:light;--bg:#7cc4ff;--ink:#0d1f4a;--accent:#1f3fd0}
 *{box-sizing:border-box;min-width:0}
@@ -80,6 +83,7 @@ form{display:flex;gap:10px}
 #pass{background:var(--ink);color:#fff;border-radius:24px;padding:28px 20px;text-align:center}#pass strong{display:block;font-size:34px;line-height:1.1;margin:0 0 10px;color:var(--bg);overflow-wrap:anywhere}#pass button{background:var(--bg);color:var(--ink);width:100%;margin-top:8px}
 #hint{background:#fff;border-radius:14px;padding:12px 14px;font-weight:700;margin:0 0 12px}a{color:inherit}
 dialog{border:0;border-radius:20px;padding:22px;max-width:340px;color:var(--ink)}dialog::backdrop{background:#0d1f4abb}
+.guia{margin:40px 0 32px}.guia h2{font-size:26px;line-height:1.1;letter-spacing:-.02em;font-weight:900;margin:32px 0 10px}.guia h3{font-size:18px;margin:20px 0 4px}.guia ul{margin:0 0 14px;padding-left:22px}.guia li{display:list-item;background:none;padding:0;margin-bottom:8px;font-weight:400}
 </style>
 </head>
 <body>
@@ -107,6 +111,23 @@ dialog{border:0;border-radius:20px;padding:22px;max-width:340px;color:var(--ink)
     <p class="msg" id="ready" role="status" style="margin-top:12px"></p>
     <button class="main" id="begin" disabled>Empezar</button>
     <p style="margin-top:20px"><a href="./">Ver los otros juegos</a></p>
+    <div class="guia">
+      <h2>Cómo se suman los puntos</h2>
+      <p>Cada canción arranca con 10 puntos en juego: 6 por el tema y 4 por la banda. Con cada ayuda baja lo que se puede ganar.</p>
+      <ul>
+        <li><strong>Más tiempo:</strong> resta 1 punto. Se pasa de 1 segundo a 3, 5, 10 y 15.</li>
+        <li><strong>Una pista escrita:</strong> resta 1 punto. Van de la década a las iniciales del título.</li>
+        <li><strong>Otra parte de la canción:</strong> resta medio punto.</li>
+      </ul>
+      <h2>Preguntas frecuentes</h2>
+  <h3>¿Qué hace el DJ?</h3>
+  <p>Tiene el celular, le da play a cada canción y ve la respuesta. Puede ser siempre el mismo, que no juega, o ir rotando.</p>
+  <h3>¿Qué música hay?</h3>
+  <p>Rock nacional, cumbia, pop latino de los 2000, reggaetón viejo, los 80 en inglés, y los 90 y 2000 en inglés. También pueden pegar el link de una lista pública de YouTube o usar archivos de audio del teléfono.</p>
+  <h3>¿Se puede conectar a un parlante?</h3>
+  <p>Sí, por Bluetooth o con cable, como cualquier audio del celular.</p>
+      <p>Anda muy bien con la música ya puesta: miren los <a href="juegos-para-previas.html">juegos para la previa</a>.</p>
+    </div>
     <p style="font-size:15px"><a href="privacidad.html" style="color:inherit">Privacidad y condiciones</a></p>
   </section>
 

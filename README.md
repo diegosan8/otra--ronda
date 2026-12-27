@@ -12,4 +12,12 @@ Juegos para jugar con amigos: https://otraronda.vercel.app
 
 - `privacidad.html`: privacidad y condiciones. Si cambia lo que se mide o se guarda, hay que actualizarla.
 
+Para los buscadores:
+
+- `impostor.html`, `quien-soy.html`, `que-edad-tengo.html` y `cuanta-plata-tengo.html`: reglas de cada juego de sala. `juegos-para-juntadas.html` y `juegos-para-previas.html`: guías para elegir. Comparten `guia.css`.
+- `robots.txt`, `sitemap.xml` y `llms.txt`: si se suma o se saca una página, hay que actualizar los dos últimos.
+- El `.txt` de 32 caracteres es la clave de IndexNow, para avisarle a Bing que hay cambios.
+- `sala.html` queda afuera de los buscadores a propósito (`noindex`).
+- Si cambian las reglas, las categorías o los tiempos de un juego, hay que corregir también su explicación y los datos `ld+json` de esa página.
+
 Son páginas sueltas, sin servidor propio ni compilación. Cada cambio en `main` se publica solo.

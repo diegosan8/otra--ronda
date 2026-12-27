@@ -7,13 +7,16 @@
 // La dirección anterior lleva a la nueva.
 if (/\.github\.io$/.test(location.hostname)) location.replace('https://otraronda.vercel.app/' + location.pathname.split('/').slice(2).join('/') + location.search + location.hash);
 </script>
-<title>Anotador de generala | Otra ronda</title>
-<meta name="description" content="Planilla de generala para la mesa, con servidas, tachados y totales.">
+<title>Anotador de generala online: planilla y puntajes | Otra ronda</title>
+<meta name="description" content="Anotador de generala gratis para el celular: planilla para todos los jugadores, con servidas, tachados, doble generala y totales. Sin descargar nada.">
+<link rel="canonical" href="https://otraronda.vercel.app/generala.html">
 <meta name="theme-color" content="#b9a0ff">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icono.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Otra ronda">
+<meta property="og:locale" content="es_AR">
+<meta property="og:url" content="https://otraronda.vercel.app/generala.html">
 <meta property="og:title" content="Anotador de generala">
 <meta property="og:description" content="La planilla completa, con servidas y tachados.">
 <meta property="og:image" content="https://otraronda.vercel.app/compartir.png">
@@ -21,6 +24,7 @@ if (/\.github\.io$/.test(location.hostname)) location.replace('https://otraronda
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Otra ronda, juegos para jugar con amigos">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://otraronda.vercel.app/#sitio","name":"Otra ronda","url":"https://otraronda.vercel.app/","inLanguage":"es-AR"},{"@type":"WebApplication","name":"Anotador de generala","url":"https://otraronda.vercel.app/generala.html","description":"Anotador de generala gratis para el celular: planilla para todos los jugadores, con servidas, tachados, doble generala y totales. Sin descargar nada.","applicationCategory":"GameApplication","operatingSystem":"Cualquiera, desde el navegador","inLanguage":"es-AR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"ARS"},"isPartOf":{"@id":"https://otraronda.vercel.app/#sitio"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Otra ronda","item":"https://otraronda.vercel.app/"},{"@type":"ListItem","position":2,"name":"Anotador de generala","item":"https://otraronda.vercel.app/generala.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué es una jugada servida?","acceptedAnswer":{"@type":"Answer","text":"La que sale completa en el primer tiro, sin volver a tirar ningún dado. La escalera, el full y el póker servidos suman 5 puntos más."}},{"@type":"Question","name":"¿Qué pasa con la generala servida?","acceptedAnswer":{"@type":"Answer","text":"Gana la partida en el momento. En el anotador se carga como «Servida» y cierra la partida."}},{"@type":"Question","name":"¿Qué significa tachar?","acceptedAnswer":{"@type":"Answer","text":"Anotarse un cero en una casilla cuando ninguna jugada sirve. Esa casilla ya no se puede usar."}}]}]}</script>
 <style>
 :root{color-scheme:light;--bg:#b9a0ff;--ink:#1f1147;--dark:#1f1147}
 *{box-sizing:border-box;min-width:0}
@@ -57,12 +61,15 @@ tfoot th,tfoot td{height:50px;font-size:21px;font-weight:900;border:0}tfoot th{f
 #vals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}#vals.two{grid-template-columns:1fr}
 #vals button{min-height:54px;font-size:18px}
 #final{list-style:none;margin:0 0 16px;padding:0}#final li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #d9cdfb;font-weight:700;overflow-wrap:anywhere}
+.guia{max-width:600px;margin:40px 0 32px}.guia h2{font-size:26px;line-height:1.1;letter-spacing:-.02em;font-weight:900;margin:32px 0 10px}.guia h3{font-size:18px;margin:20px 0 4px}
+.guia table{background:#fff;border-radius:18px;margin-bottom:14px}.guia th,.guia td,.guia th:first-child{position:static;background:none;text-align:left;padding:10px 14px;font-size:16px;height:auto;max-width:none;white-space:normal}.guia tbody tr:last-child td{border-bottom:0}
 </style>
 </head>
 <body>
 <main>
   <section id="setup">
-    <h1>Generala</h1>
+    <h1>Anotador de generala</h1>
+    <p>La planilla para todos los jugadores en un solo celular. Sabe a quién le toca, suma los totales y guarda la partida.</p>
     <h2>Jugadores</h2>
     <form id="add"><input type="text" id="name" maxlength="12" aria-label="Nombre del jugador" placeholder="Nombre" autocomplete="off"><button>Agregar</button></form>
     <p id="msg" role="status" style="font-weight:700;margin:10px 0 0"></p>
@@ -70,6 +77,29 @@ tfoot th,tfoot td{height:50px;font-size:21px;font-weight:900;border:0}tfoot th{f
     <label class="check"><input type="checkbox" id="doble">Jugar con doble generala</label>
     <button class="main" id="begin" style="margin-top:12px"></button>
     <p style="margin-top:20px"><a href="./">Ver los otros juegos</a></p>
+    <div class="guia">
+      <h2>Cuánto vale cada jugada</h2>
+      <table>
+        <thead><tr><th>Jugada</th><th>Armada</th><th>Servida</th></tr></thead>
+        <tbody>
+          <tr><td>Del 1 al 6</td><td colspan="2">La suma de los dados de ese número</td></tr>
+          <tr><td>Escalera</td><td>20</td><td>25</td></tr>
+          <tr><td>Full</td><td>30</td><td>35</td></tr>
+          <tr><td>Póker</td><td>40</td><td>45</td></tr>
+          <tr><td>Generala</td><td>50</td><td>Gana la partida</td></tr>
+          <tr><td>Doble generala</td><td colspan="2">100</td></tr>
+        </tbody>
+      </table>
+      <p>Se juega con cinco dados. En cada turno hay hasta tres tiros y podés guardar los dados que quieras entre uno y otro. Después anotás una casilla o tachás una. Gana el que suma más cuando se llena la planilla.</p>
+      <h2>Preguntas frecuentes</h2>
+  <h3>¿Qué es una jugada servida?</h3>
+  <p>La que sale completa en el primer tiro, sin volver a tirar ningún dado. La escalera, el full y el póker servidos suman 5 puntos más.</p>
+  <h3>¿Qué pasa con la generala servida?</h3>
+  <p>Gana la partida en el momento. En el anotador se carga como «Servida» y cierra la partida.</p>
+  <h3>¿Qué significa tachar?</h3>
+  <p>Anotarse un cero en una casilla cuando ninguna jugada sirve. Esa casilla ya no se puede usar.</p>
+      <p>Más para la mesa: <a href="truco.html">anotador de truco</a> y <a href="juegos-para-juntadas.html">juegos para juntadas</a>.</p>
+    </div>
     <p style="font-size:15px"><a href="privacidad.html" style="color:inherit">Privacidad y condiciones</a></p>
   </section>
   <section id="game" hidden>

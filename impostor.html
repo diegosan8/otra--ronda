@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+if (/\.github\.io$/.test(location.hostname)) location.replace('https://otraronda.vercel.app/impostor.html');
+</script>
+<title>El impostor: juego de palabras online con amigos | Otra ronda</title>
+<meta name="description" content="Jugá a El impostor gratis con amigos, cada uno desde su celular. Todos reciben la misma palabra menos uno, que tiene que disimular. De 3 jugadores en adelante.">
+<link rel="canonical" href="https://otraronda.vercel.app/impostor.html">
+<meta name="theme-color" content="#ff8a3d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icono.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Otra ronda">
+<meta property="og:locale" content="es_AR">
+<meta property="og:url" content="https://otraronda.vercel.app/impostor.html">
+<meta property="og:title" content="El impostor">
+<meta property="og:description" content="Jugá a El impostor gratis con amigos, cada uno desde su celular. Todos reciben la misma palabra menos uno, que tiene que disimular. De 3 jugadores en adelante.">
+<meta property="og:image" content="https://otraronda.vercel.app/compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Otra ronda, juegos para jugar con amigos">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://otraronda.vercel.app/#sitio","name":"Otra ronda","url":"https://otraronda.vercel.app/","inLanguage":"es-AR"},{"@type":"WebApplication","name":"El impostor","url":"https://otraronda.vercel.app/impostor.html","description":"Jugá a El impostor gratis con amigos, cada uno desde su celular. Todos reciben la misma palabra menos uno, que tiene que disimular. De 3 jugadores en adelante.","applicationCategory":"GameApplication","operatingSystem":"Cualquiera, desde el navegador","inLanguage":"es-AR","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"ARS"},"isPartOf":{"@id":"https://otraronda.vercel.app/#sitio"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Otra ronda","item":"https://otraronda.vercel.app/"},{"@type":"ListItem","position":2,"name":"El impostor","item":"https://otraronda.vercel.app/impostor.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cuántos jugadores hacen falta para jugar a El impostor?","acceptedAnswer":{"@type":"Answer","text":"Como mínimo 3. Con 3 la ronda se resuelve muy rápido; entre 5 y 8 hay más pistas para comparar y más sospechosos."}},{"@type":"Question","name":"¿El impostor sabe que es el impostor?","acceptedAnswer":{"@type":"Answer","text":"Sí. En su pantalla dice «Sos el impostor». Si dejaron activada la ayuda, también ve la categoría de la palabra."}},{"@type":"Question","name":"¿Se puede jugar a distancia?","acceptedAnswer":{"@type":"Answer","text":"Sí. Cada uno entra a la sala desde su celular, así que alcanza con una videollamada para decir las pistas."}},{"@type":"Question","name":"¿Se puede jugar con un solo celular?","acceptedAnswer":{"@type":"Answer","text":"No, este juego necesita un celular por persona. Con uno solo pueden jugar a Dígalo con mímica o a ¿Qué canción es?."}}]}]}</script>
+<link rel="stylesheet" href="guia.css">
+</head>
+<body class="imp">
+<main>
+  <a class="volver" href="./">Otra ronda</a>
+  <div class="art" aria-hidden="true"><svg viewBox="0 0 236 96" width="236" height="96"><g font-family="system-ui,sans-serif" font-weight="900" font-size="17" text-anchor="middle"><g fill="#fff"><rect x="0" y="6" width="68" height="84" rx="14"/><rect x="76" y="6" width="68" height="84" rx="14"/></g><g fill="#9c2600"><text x="34" y="54">asado</text><text x="110" y="54">asado</text></g><g transform="rotate(7 194 48)"><rect x="156" y="6" width="68" height="84" rx="14" fill="#331100"/><path d="M168 42q22-9 44 0 2 16-10 16-8 0-12-7-4 7-12 7-12 0-10-16z" fill="#ff8a3d"/><g fill="#331100"><circle cx="181" cy="48" r="4"/><circle cx="199" cy="48" r="4"/></g></g></g></svg></div>
+  <h1>El impostor</h1>
+<p class="lead">Todos reciben la misma palabra en su celular, menos uno: el impostor. Cada jugador da una pista y al final votan quién está mintiendo. Se juega de 3 personas en adelante.</p>
+  <a class="jugar" href="sala.html?juego=impostor">Crear una sala</a>
+  <p class="nota">Gratis, desde el navegador del celular. No hay que descargar nada ni registrarse.</p>
+  <h2>Cómo se juega</h2>
+  <ol>
+    <li>Uno crea la sala: pone su nombre y elige el juego. Queda como admin.</li>
+    <li>Los demás entran con el link, el QR o el código de 6 caracteres.</li>
+    <li>El admin reparte las palabras. Cada uno mira la suya en su pantalla, que se tapa sola a los 6 segundos por si alguien espía.</li>
+    <li>La app sortea quién empieza. Por turno, cada uno dice una pista sobre la palabra, sin nombrarla.</li>
+    <li>Cuando terminan las pistas, votan. Al cerrar la ronda, todos ven quién era el impostor y cuál era la palabra.</li>
+  </ol>
+  <p>Si lo descubren, gana el grupo. Si zafa, gana el impostor. Los puntos quedan anotados en la sala.</p>
+
+  <h2>Un ejemplo de ronda</h2>
+  <p>La palabra es <strong>asado</strong>. Ana dice «domingo», Luis dice «humo» y Caro dice «familia». Le toca a Mati, que es el impostor y no sabe la palabra. Escuchó «domingo» y «familia», así que tira «sobremesa». Nadie sospecha.</p>
+  <p>Si Ana hubiera dicho «parrilla», Mati ya sabía la palabra. Esa es la gracia: la pista tiene que servirles a los tuyos sin regalársela al impostor.</p>
+
+  <h2>Consejos para no quedar pegado</h2>
+  <ul>
+    <li>Una pista muy rara te hace quedar como sospechoso. Una muy clara le regala la palabra al impostor.</li>
+    <li>Si sos el impostor y te toca empezar, decí algo que sirva para casi todo.</li>
+    <li>Hagan dos vueltas de pistas antes de votar.</li>
+    <li>Voten todos juntos: a la cuenta de tres, señalen a alguien.</li>
+    <li>Si descubren al impostor, denle una última chance: que adivine la palabra.</li>
+  </ul>
+
+  <h2>Qué se puede cambiar</h2>
+  <ul>
+    <li><strong>Impostores:</strong> 1, 2 o 3. Para que haya 2 tienen que ser al menos 5 jugadores, y para 3, al menos 7.</li>
+    <li><strong>Ayuda:</strong> el impostor puede ver la categoría de la palabra o no ver nada.</li>
+    <li><strong>Palabras:</strong> 18 categorías, con comidas, lugares, objetos, películas, fútbol, famosos argentinos y más. También pueden cargar una lista propia, con cosas que solo entiende el grupo.</li>
+    <li><strong>Reloj:</strong> el admin pone los segundos por turno y suena en todos los celulares.</li>
+  </ul>
+
+  <h2>Preguntas frecuentes</h2>
+  <h3>¿Cuántos jugadores hacen falta para jugar a El impostor?</h3>
+  <p>Como mínimo 3. Con 3 la ronda se resuelve muy rápido; entre 5 y 8 hay más pistas para comparar y más sospechosos.</p>
+  <h3>¿El impostor sabe que es el impostor?</h3>
+  <p>Sí. En su pantalla dice «Sos el impostor». Si dejaron activada la ayuda, también ve la categoría de la palabra.</p>
+  <h3>¿Se puede jugar a distancia?</h3>
+  <p>Sí. Cada uno entra a la sala desde su celular, así que alcanza con una videollamada para decir las pistas.</p>
+  <h3>¿Se puede jugar con un solo celular?</h3>
+  <p>No, este juego necesita un celular por persona. Con uno solo pueden jugar a <a href="mimica.html">Dígalo con mímica</a> o a <a href="cancion.html">¿Qué canción es?</a>.</p>
+
+  <h2>Más para jugar</h2>
+  <ul class="mas"><li><a href="quien-soy.html">¿Quién soy?</a></li><li><a href="que-edad-tengo.html">¿Qué edad tengo?</a></li><li><a href="cuanta-plata-tengo.html">¿Cuánta plata tengo?</a></li><li><a href="mimica.html">Dígalo con mímica</a></li><li><a href="cancion.html">¿Qué canción es?</a></li><li><a href="truco.html">Anotador de truco</a></li><li><a href="generala.html">Anotador de generala</a></li><li><a href="juegos-para-juntadas.html">Juegos para juntadas</a></li><li><a href="juegos-para-previas.html">Juegos para previas</a></li></ul>
+  <p class="pie"><a href="privacidad.html">Privacidad y condiciones</a></p>
+</main>
+<script src="stats.js"></script>
+</body>
+</html>
