@@ -54,6 +54,9 @@ a b{align-self:flex-start;border-radius:12px;padding:8px 14px;font-size:15px}
 .sub{font-size:26px;margin:36px 0 14px}.small{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}.small a{min-height:0}.small svg{width:132px;height:60px;margin-bottom:16px}.small p{margin:0}
 .truco{background:#b8321f;color:#fff3dc}.gen{background:#b9a0ff;color:#1f1147}
 .art i{width:11px;border-radius:6px;background:#0d1f4a}
+#entrar-a-sala{margin:0 0 24px;max-width:440px;scroll-margin-top:16px}#entrar-a-sala label{display:block;font-weight:700;margin-bottom:8px}#entrar-a-sala div{display:flex;gap:10px}
+#cod{flex:1;min-width:0;min-height:54px;padding:8px 16px;border:3px solid var(--cream);border-radius:16px;background:transparent;color:var(--cream);font:inherit;font-size:22px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}#cod::placeholder{color:#a895bd;font-weight:400}
+#entrar-a-sala button{min-height:54px;padding:8px 22px;border:0;border-radius:16px;background:var(--cream);color:#241038;font:inherit;font-weight:800;cursor:pointer;touch-action:manipulation}#entrar-a-sala :focus-visible{outline:4px solid #ff8a3d;outline-offset:3px}#codErr{margin:8px 0 0;font-weight:700}#codErr:empty{display:none}
 #share{position:relative;display:inline-flex;align-items:center;gap:10px;margin-top:22px;min-height:54px;padding:12px 22px;border:0;border-radius:16px;background:#ff3d7f;color:#241038;font:inherit;font-size:19px;font-weight:800;cursor:pointer;touch-action:manipulation}
 #share svg{position:static;width:22px;opacity:1;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 #share:active{transform:scale(.98)}#share:focus-visible{outline:4px solid var(--cream);outline-offset:4px}#said:empty{display:none}#said{margin-top:10px;font-size:16px}
@@ -69,6 +72,11 @@ a b{align-self:flex-start;border-radius:12px;padding:8px 14px;font-size:15px}
     <button id="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"/></svg>Mandala al grupo</button>
     <p id="said" role="status"></p>
   </header>
+  <form id="entrar-a-sala">
+    <label for="cod">¿Te pasaron un código?</label>
+    <div><input id="cod" type="text" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC 234" aria-describedby="codErr"><button>Entrar</button></div>
+    <p id="codErr" role="alert"></p>
+  </form>
   <nav aria-label="Juegos">
     <a class="edad" href="sala.html?juego=edad"><div class="art" aria-hidden="true"><span class="c">?</span><span class="c">?</span><span class="c up">73</span></div><h2>¿Qué edad tengo?</h2><p>Todos ven tu edad menos vos. Preguntá qué podés hacer y adivinala.</p><b>Cada uno con su celular</b></a>
     <a class="plata" href="sala.html?juego=plata"><div class="art" aria-hidden="true"><span class="bill">US$</span><span class="bill">$</span></div><h2>¿Cuánta plata tengo?</h2><p>¿Te alcanza para un alfajor o para una isla? Gana el que más se acerca.</p><b>Cada uno con su celular</b></a>
@@ -86,6 +94,14 @@ a b{align-self:flex-start;border-radius:12px;padding:8px 14px;font-size:15px}
 </main>
 <script src="stats.js"></script>
 <script>
+document.getElementById('entrar-a-sala').onsubmit = e => {
+  e.preventDefault();
+  const c = document.getElementById('cod').value.toLowerCase().replace(/[^a-z0-9]/g, ''), bad = document.getElementById('codErr');
+  if (c.length !== 6) bad.textContent = 'El código tiene 6 letras y números.';
+  else if (/[ilo01]/.test(c)) bad.textContent = 'Revisalo: los códigos no llevan I, L, O, 0 ni 1.';
+  else location.href = 'sala.html#' + c;
+};
+document.getElementById('cod').oninput = () => { document.getElementById('codErr').textContent = ''; };
 // En el celular abre el menú de compartir; en la compu, WhatsApp.
 document.getElementById('share').onclick = async () => {
   const url = 'https://otraronda.vercel.app/', text = 'Para la próxima juntada: El impostor, ¿Quién soy?, mímica y más juegos. Es gratis y no hay que registrarse.';
