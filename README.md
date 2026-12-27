@@ -20,4 +20,4 @@ Para los buscadores:
 - `sala.html` queda afuera de los buscadores a propósito (`noindex`).
 - Si cambian las reglas, las categorías o los tiempos de un juego, hay que corregir también su explicación y los datos `ld+json` de esa página.
 
-Son páginas sueltas, sin servidor propio ni compilación. Cada cambio en `main` se publica solo.
+Son páginas sueltas, sin servidor propio ni compilación. Cada cambio en `main` se publica solo. Lo publica Vercel, desde la cuenta de Diego; `vercel.json` hace que también anden las direcciones sin `.html`.
