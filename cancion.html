@@ -84,10 +84,13 @@ form{display:flex;gap:10px}
 #hint{background:#fff;border-radius:14px;padding:12px 14px;font-weight:700;margin:0 0 12px}a{color:inherit}
 dialog{border:0;border-radius:20px;padding:22px;max-width:340px;color:var(--ink)}dialog::backdrop{background:#0d1f4abb}
 .guia{margin:40px 0 32px}.guia h2{font-size:26px;line-height:1.1;letter-spacing:-.02em;font-weight:900;margin:32px 0 10px}.guia h3{font-size:18px;margin:20px 0 4px}.guia ul{margin:0 0 14px;padding-left:22px}.guia li{display:list-item;background:none;padding:0;margin-bottom:8px;font-weight:400}
+.marca{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin:0 0 12px;font-size:20px;font-weight:900;letter-spacing:-.02em;color:inherit;text-decoration:none}.marca::before{content:'';width:34px;height:34px;flex:none;background:url(favicon.svg) center/contain no-repeat}.marca:active{transform:scale(.98)}
+.inicio{display:flex;align-items:center;justify-content:center;min-height:50px;padding:10px 18px;border-radius:14px;background:#fff;color:var(--ink);font-weight:700;text-decoration:none;touch-action:manipulation}.inicio:active{transform:scale(.98)}
 </style>
 </head>
 <body>
 <main>
+  <a class="marca" id="marca" href="./">Otra ronda</a>
   <section id="setup">
     <h1>¿Qué canción es?</h1>
     <p>El DJ tiene el teléfono: la respuesta está tapada y se ve al tocarla. Cada canción la juega uno: escucha un segundo y tiene un tiempo para sacar la banda, el tema o los dos. Puede pedir ayuda: más tiempo de música o una pista bajan 1 punto; escuchar otra parte, medio.</p>
@@ -110,7 +113,7 @@ dialog{border:0;border-radius:20px;padding:22px;max-width:340px;color:var(--ink)
     <input type="text" id="secsIn" inputmode="numeric" autocomplete="off" maxlength="3" style="max-width:140px">
     <p class="msg" id="ready" role="status" style="margin-top:12px"></p>
     <button class="main" id="begin" disabled>Empezar</button>
-    <p style="margin-top:20px"><a href="./">Ver los otros juegos</a></p>
+    <p style="margin-top:20px"><a class="inicio" href="./">Volver al inicio</a></p>
     <div class="guia">
       <h2>Cómo se suman los puntos</h2>
       <p>Cada canción arranca con 10 puntos en juego: 6 por el tema y 4 por la banda. Con cada ayuda baja lo que se puede ganar.</p>
@@ -157,7 +160,7 @@ dialog{border:0;border-radius:20px;padding:22px;max-width:340px;color:var(--ink)
     <ul id="rank"></ul>
     <details id="logBox" hidden><summary>Ver canción por canción</summary><div id="log"></div></details>
     <div class="row" style="margin-top:20px"><button class="soft" id="back">Jugadores, música y tiempo</button><button class="soft" id="reset">Puntos a cero</button></div>
-    <p style="text-align:center;margin-top:20px"><a href="./">Ver los otros juegos</a></p>
+    <p style="text-align:center;margin-top:20px"><a class="inicio" href="./">Volver al inicio</a></p>
   </section>
 </main>
 <dialog id="dlg"><p>¿Poner los puntos de todos en cero?</p><div class="row"><button class="soft" id="no">Cancelar</button><button id="yes">Sí</button></div></dialog>
@@ -472,7 +475,7 @@ function draw(){
   label();
 }
 function setup(msg){
-  loading++; stop(); pauseClock(); $('setup').hidden = false; $('game').hidden = true;
+  loading++; stop(); pauseClock(); $('setup').hidden = $('marca').hidden = false; $('game').hidden = true;
   $('names').replaceChildren(...save.players.map(n => { const li = document.createElement('li'), b = document.createElement('button'); b.textContent = '×'; b.setAttribute('aria-label', 'Sacar a ' + n); b.onclick = () => { save.players = save.players.filter(x => x !== n); store(); setup(); }; li.append(n, b); return li; }));
   for (const b of document.querySelectorAll('[data-dj]')) b.setAttribute('aria-pressed', save.dj === b.dataset.dj);
   for (const b of document.querySelectorAll('[data-from]')) b.setAttribute('aria-pressed', save.from === b.dataset.from);
@@ -503,7 +506,7 @@ $('begin').onclick = async () => {
     try { await list(id); } catch { songs = []; loadedList = ''; return setup('No se pudo cargar esa lista. Revisá internet y que la lista sea pública.'); }
   }
   medir('partida', { juego:'cancion', categoria:save.cat, jugadores:save.players.length });
-  $('setup').hidden = true; $('game').hidden = false; scrollTo(0, 0); pass();
+  $('setup').hidden = $('marca').hidden = true; $('game').hidden = false; scrollTo(0, 0); pass();
 };
 $('passOk').onclick = () => { $('pass').hidden = true; $('game').hidden = false; next(); };
 for (const b of document.querySelectorAll('[data-dj],[data-from]')) b.onclick = () => { if (b.dataset.dj) save.dj = b.dataset.dj; else save.from = b.dataset.from; store(); setup(); };
