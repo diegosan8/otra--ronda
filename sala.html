@@ -106,6 +106,10 @@ details p{margin:8px 0 0}summary{font-weight:700;cursor:pointer;min-height:44px;
 #turnBox{margin:0 0 14px}#turnBox label{display:flex;align-items:center;gap:12px}#per{width:96px;margin:0;padding:8px 12px;text-align:center;font-weight:700}.modes select{width:100%;min-height:50px;font:inherit;font-size:17px;border:3px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);padding:8px 12px;margin:6px 0 12px}
 .modes .two{display:flex;gap:10px}.modes .two label{flex:1}.modes .two input{font-size:17px;padding:8px 12px}
 .modes .bad{color:#7d0028;font-weight:700;margin:0}
+#vote{background:#fff;border-radius:24px;padding:18px 18px 20px;margin:0 0 18px}#vote h2{margin:0 0 6px;font-size:24px;line-height:1.15;font-weight:900;letter-spacing:-.02em}#vote p{margin:0 0 12px}#vote button{width:100%}#vote button+button{margin-top:10px}#vote .soft,#voteRes .soft{border:3px solid var(--ink)}
+#voteOpts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0 0 12px}#voteOpts label{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:56px;padding:8px 10px;border-radius:14px;border:3px solid var(--ink);cursor:pointer;line-height:1.2;overflow-wrap:anywhere;touch-action:manipulation}
+#voteOpts label:has(:checked){background:var(--ink);color:#fff}#voteOpts label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}#voteOpts .skip{grid-column:1/-1;border-style:dashed}#voteOpts input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;margin:0;padding:0}
+#voteRes{width:min(92vw,360px)}#voteResT{font-size:24px;line-height:1.15;font-weight:900;margin:0 0 4px;overflow-wrap:anywhere}#tally{list-style:none;margin:0 0 16px;padding:0;max-height:42vh;overflow:auto}#tally li{padding:9px 0;border-bottom:2px solid color-mix(in srgb,var(--ink) 20%,transparent)}#tally strong{display:flex;justify-content:space-between;gap:12px;overflow-wrap:anywhere}#tally strong span:last-child{flex:none}#tally .top strong{font-size:20px;color:var(--pink)}#tally div{font-size:15px;overflow-wrap:anywhere}
 #idea{font-size:21px;font-weight:700;line-height:1.3;min-height:2.6em}
 #net{font-size:14px;margin:0 0 10px}
 #err{color:#a00036;font-weight:700}
@@ -148,6 +152,13 @@ dialog::backdrop{background:rgb(20 12 35/.75)}
       <div id="tip">Preguntales a los demás: ¿a mi edad puedo…?</div>
       <div class="row"><button class="soft" id="reveal">Ver mi edad</button><button class="soft" id="recast" hidden>Cambiar mi personaje</button><button class="soft" id="next">Nueva ronda</button><button class="soft" id="swap">Cambiar de modo</button></div>
     </div>
+    <section id="vote" aria-labelledby="voteT" hidden>
+      <h2 id="voteT"></h2>
+      <p id="voteP"></p>
+      <div id="voteOpts" role="radiogroup" aria-labelledby="voteT"></div>
+      <p id="voteS" role="status"></p>
+      <button id="voteGo"></button><button class="soft" id="voteEnd">Cerrar sin esperar</button><button class="soft" id="voteLog">Ver la última votación</button>
+    </section>
     <label for="notes">Mis apuntes</label>
     <textarea id="notes" rows="3" maxlength="2000" placeholder="Ej.: puedo votar, no puedo jubilarme" aria-describedby="priv"></textarea>
     <p id="priv" style="font-size:14px">Solo los ves vos. Se borran al empezar otra ronda.</p>
@@ -174,6 +185,7 @@ dialog::backdrop{background:rgb(20 12 35/.75)}
 
 <dialog id="end"><form method="dialog"><p id="endQ" style="font-size:20px;font-weight:700;margin-bottom:4px"></p><p id="endP"></p><div id="pick"></div><fieldset class="modes" id="endMode"></fieldset><div class="row"><button type="button" class="soft" id="endNo">Cancelar</button><button type="button" id="endYes"></button></div></form></dialog>
 <dialog id="results"><p id="resQ" style="font-size:20px;font-weight:700;margin-bottom:4px"></p><ol id="score"></ol><div class="row"><button id="resOk">Entendido</button></div></dialog>
+<dialog id="voteRes" aria-labelledby="voteResT"><p id="voteResT"></p><p id="voteResP"></p><ul id="tally"></ul><div class="row"><button id="voteOk">Entendido</button></div></dialog>
 <dialog id="qr" aria-labelledby="qrT"><h2 id="qrT">Escaneá y entrá</h2><div id="qrPic"></div><b id="qrCode"></b><p id="qrWho" role="status"></p><button id="qrClose">Listo</button></dialog>
 <dialog id="note"><p id="noteText" style="font-size:20px;font-weight:700"></p><div class="row"><button id="ok">Entendido</button></div></dialog>
 
@@ -222,8 +234,8 @@ const IDEAS_QUIEN = [
 ];
 const IDEAS_IMPOSTOR = [
   'Una pista muy clara le regala la palabra al impostor.', 'Una pista muy rara te hace quedar como sospechoso.', 'Si sos el impostor, escuchá las primeras pistas antes de arriesgar.', 'Si te toca empezar y sos el impostor, decí algo que sirva para casi todo.',
-  'Prestá atención al que repite pistas parecidas a las de otro.', 'Hagan dos vueltas de pistas antes de votar.', 'Pregunten "¿por qué dijiste eso?" al que más dude.', 'Voten todos juntos: a la cuenta de tres, señalen a alguien.',
-  'Si hay empate, una vuelta más de pistas entre los más votados.', 'Si descubren al impostor, pueden darle una última chance: que adivine la palabra.', 'Pistas de una sola palabra: así es más difícil.', 'No acuses muy rápido: el que acusa primero también es sospechoso.'
+  'Prestá atención al que repite pistas parecidas a las de otro.', 'Hagan dos vueltas de pistas antes de votar.', 'Pregunten "¿por qué dijiste eso?" al que más dude.', 'El voto es secreto hasta que votan todos: hagan hablar al que está callado.',
+  'Si hay empate no sale nadie: den otra vuelta de pistas.', 'Si descubren al impostor, pueden darle una última chance: que adivine la palabra.', 'Pistas de una sola palabra: así es más difícil.', 'No acuses muy rápido: el que acusa primero también es sospechoso.'
 ];
 const COINS = {
   ARS:['Pesos argentinos', '$', 1000, 100000000], USD:['Dólares', 'US$', 1, 1000000], EUR:['Euros', '€', 1, 1000000], BRL:['Reales', 'R$', 5, 5000000],
@@ -357,13 +369,56 @@ function dealSpies(r){
   const v = (casts[r]?.palabra?.[0] || 0) + 1, w = pickChar(r), bag = live().map(([id]) => [Math.random(), id]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
   const n = Math.min(cfg.imp, Math.max(1, Math.floor((bag.length - 1) / 2)));
   casts[r] = { ...casts[r], palabra:[v, w], impostor:[v, bag.slice(0, n).join(',')], empieza:[v, bag[crypto.getRandomValues(new Uint32Array(1))[0] % bag.length]] };
+  mesa = { r, v:(mesa?.v || 0) + 1, d:v, j:bag.sort(), h:[], on:false, fin:'' };
+}
+// Votación de El impostor. La mesa la escribe solo el admin y gana la versión más alta; cada uno escribe su propio voto.
+// r: ronda, d: reparto de la palabra, j: quiénes juegan, h: votaciones cerradas [quién salió, [[quién votó, a quién], …]], on: se está votando, fin: quién ganó ('civ' o 'imp').
+// votos: { jugador: [ronda, reparto, votación, versión, a quién] }
+let mesa = null, votos = {};
+const SALTEA = '-', CHICA = 4, okId = x => typeof x === 'string' && /^[a-z0-9]{1,20}$/.test(x);
+const okMesa = t => !!t && [t.r, t.v, t.d].every(Number.isInteger) && Array.isArray(t.j) && t.j.every(okId) && Array.isArray(t.h) && t.h.every(h => Array.isArray(h) && (h[0] === '' || okId(h[0])) && Array.isArray(h[1]) && h[1].every(x => Array.isArray(x) && okId(x[0]) && (x[1] === SALTEA || okId(x[1]))));
+const cleanMesa = t => ({ r:t.r, v:t.v, d:t.d, j:t.j, h:t.h, on:!!t.on, fin:['civ', 'imp'].includes(t.fin) ? t.fin : '' });
+const newerMesa = (a, b) => !b || a.v > b.v || a.v === b.v && JSON.stringify(a) < JSON.stringify(b);
+const okVoto = e => Array.isArray(e) && e.length === 5 && e.slice(0, 4).every(Number.isInteger) && (e[4] === SALTEA || okId(e[4]));
+const newerVoto = (a, b) => { if (!b) return true; for (let i = 0; i < 4; i++) if (a[i] !== b[i]) return a[i] > b[i]; return a[4] < b[4]; };
+const misVotos = () => Object.fromEntries(Object.entries(votos).filter(([, e]) => e[0] === round));
+// La mesa de esta ronda, o null si todavía no se repartió.
+const table = () => cfg.m === 'impostor' && mesa?.r === round && mesa.d === casts[round]?.palabra?.[0] ? mesa : null;
+const gone = t => t.h.map(h => h[0]).filter(Boolean);
+const alive = t => t.j.filter(id => !gone(t).includes(id) && players[id] && !players[id].out);
+const voteOf = (t, id) => { const e = votos[id]; return e && e[0] === t.r && e[1] === t.d && e[2] === t.h.length && (e[4] === SALTEA || alive(t).includes(e[4])) ? e[4] : ''; };
+// Gana el grupo si no quedan impostores. Ganan los impostores si quedan tantos como inocentes o, si arrancaron 3 o 4, al primer error.
+function outcome(t){
+  const a = alive(t), bad = a.filter(id => spies().includes(id)).length;
+  return !bad ? 'civ' : bad >= a.length - bad || t.j.length <= CHICA && gone(t).length ? 'imp' : '';
+}
+// Votos por sospechoso, de mayor a menor; saltear va último.
+function tally(v){ const c = {}; for (const [id, to] of v) (c[to] ||= []).push(id); return Object.entries(c).sort((a, b) => (a[0] === SALTEA) - (b[0] === SALTEA) || b[1].length - a[1].length); }
+// Sale el más votado. Con empate, o si saltear iguala o supera al primero, no sale nadie.
+function loser(v){
+  const c = tally(v), skip = c.find(x => x[0] === SALTEA)?.[1].length || 0, [a, b] = c.filter(x => x[0] !== SALTEA);
+  return a && a[1].length > skip && !(b && b[1].length === a[1].length) ? a[0] : '';
+}
+// El celular del admin cierra la votación cuando están todos los votos, y la ronda cuando alguien ganó. Devuelve si cambió algo.
+function mesaTick(force){
+  const t = table(); if (!isAdmin() || !t || t.fin) return false;
+  const n = { ...t, v:t.v + 1 }, a = alive(t);
+  if (t.on && (force || a.every(id => voteOf(t, id)))){ const v = a.filter(id => voteOf(t, id)).map(id => [id, voteOf(t, id)]); n.h = [...t.h, [loser(v), v]]; n.on = false; }
+  n.fin = outcome(n); if (n.fin) n.on = false;
+  if (n.h === t.h && !n.fin) return false;
+  mesa = n; return true;
+}
+// Después de cada votación empieza otro, el mismo en todos los celulares.
+function starter(t){
+  const first = charOf(round, 'empieza'); if (!t) return first;
+  const a = alive(t); return !t.h.length && a.includes(first) ? first : a.sort((x, y) => hash('v' + t.h.length + x) - hash('v' + t.h.length + y))[0];
 }
 const wordCat = w => catName(cfg.cats.find(k => k === OWN ? cfg.own.includes(w) : LISTAS[k].lista.includes(w)) || cfg.cats[0]);
 const okCast = e => Array.isArray(e) && Number.isInteger(e[0]) && e[0] > 0 && typeof e[1] === 'string' && !!e[1];
 const valueText = id => cfg.m === 'impostor' ? (spies().includes(id) ? 'Sos el impostor' : word() || '…') : cfg.m === 'quien' ? charOf(round, id) || '…' : cfg.m === 'edad' ? String(ageOf(id)) : money(moneyOf(id), cfg.cur);
 
 // Cada mensaje es el estado completo de la sala. Quien sabe algo que falta en lo recibido, contesta con lo suyo.
-const state = () => JSON.stringify({ n:round, p:Object.keys(players).sort().map(id => [id, players[id].v, players[id].name, players[id].out ? 1 : 0, players[id].seen || 0]), a:[admin.id, admin.v], w:wins, t:[clock.k, clock.rest || Math.max(0, clock.end - Date.now()), clock.rest ? 1 : 0], g:cfg, s:recent(res, round), q:recent(casts, round) });
+const state = () => JSON.stringify({ n:round, p:Object.keys(players).sort().map(id => [id, players[id].v, players[id].name, players[id].out ? 1 : 0, players[id].seen || 0]), a:[admin.id, admin.v], w:wins, t:[clock.k, clock.rest || Math.max(0, clock.end - Date.now()), clock.rest ? 1 : 0], g:cfg, s:recent(res, round), q:recent(casts, round), o:mesa, u:misVotos() });
 async function send(){
   clearTimeout(pending); pending = 0;
   if (!Object.keys(players).length && round === 1 && !clients.some(c => c.connected)) return;
@@ -394,6 +449,10 @@ async function receive(buf){
     if (!old || e[0] > old[0] || e[0] === old[0] && e[1] < old[1]){ (casts[r] ||= {})[id] = [e[0], e[1].slice(0, 40)]; news = true; if (old && +r === now && now === round && id !== me?.id) players[id] ? swapped.push(nameOf(id)) : id === 'palabra' && (redealt = true); }
   }
   for (const r in casts) if (r > from) for (const id in casts[r]){ const a = casts[r][id], b = q[r]?.[id]; if (!b || b[0] !== a[0] || b[1] !== a[1]) more = true; }
+  if (okMesa(m.o)){ const t = cleanMesa(m.o); if (newerMesa(t, mesa)){ mesa = t; news = true; } else if (newerMesa(mesa, t)) more = true; } else if (mesa) more = true;
+  const u = m.u && typeof m.u === 'object' ? m.u : {};
+  for (const id in u) if (okId(id) && okVoto(u[id]) && newerVoto(u[id], votos[id])){ votos[id] = u[id]; news = true; }
+  for (const id in votos) if (votos[id][0] >= now && !(okVoto(u[id]) && !newerVoto(votos[id], u[id]))) more = true;
   const was = cfg.m;
   if (okCfg(m.g) && m.g.v > cfg.v){ cfg = clean(m.g); news = true; paintMode(); }
   else if (cfg.v > (m.g?.v || 0)) more = true;
@@ -410,6 +469,7 @@ async function receive(buf){
   if (more){ if (!pending) pending = setTimeout(send, 100 + Math.random() * 500); } else { clearTimeout(pending); pending = 0; }
   if (m.n > round) setRound(m.n, cfg.m !== was);
   if (ensure()){ news = true; setTimeout(send, 0); }
+  if (mesaTick()){ news = true; setTimeout(send, 0); }
   if (news){
     save();
     if (me && players[me.id].out){ me = null; store.set('sala-' + code, null); screen(); toast('Te sacaron de la sala. Podés volver a entrar.'); }
@@ -420,11 +480,11 @@ async function receive(buf){
     if (me && tell) results(tell);
   }
 }
-function save(){ store.set('gente-' + code, players); store.set('extra-' + code, { admin, wins, clock, cfg, res:recent(res, round), casts:recent(casts, round) }); }
+function save(){ store.set('gente-' + code, players); store.set('extra-' + code, { admin, wins, clock, cfg, res:recent(res, round), casts:recent(casts, round), mesa, votos:misVotos() }); }
 
 function setRound(n, changed){
   round = n; shown = false; names = []; hide();
-  for (const d of ['note', 'end', 'dlg']) if ($(d).open) $(d).close();
+  for (const d of ['note', 'end', 'dlg', 'voteRes']) if ($(d).open) $(d).close();
   store.set('ronda-' + code, n); draw();
   const was = me && charOf(n - 1, me.id);
   if (me && word(n - 1)){
@@ -454,7 +514,7 @@ async function open(c){
   round = store.get('ronda-' + c) || 1;
   me = store.get('sala-' + c);
   players = store.get('gente-' + c) || {};
-  const x = store.get('extra-' + c); if (x){ admin = x.admin; wins = x.wins; if (x.clock) clock = x.clock; if (okCfg(x.cfg)) cfg = clean(x.cfg); if (x.casts) casts = x.casts; if (x.res) res = x.res; }
+  const x = store.get('extra-' + c); if (x){ admin = x.admin; wins = x.wins; if (x.clock) clock = x.clock; if (okCfg(x.cfg)) cfg = clean(x.cfg); if (x.casts) casts = x.casts; if (x.res) res = x.res; if (okMesa(x.mesa)) mesa = cleanMesa(x.mesa); if (x.votos) votos = x.votos; }
   if (!cfg.v) cfg.m = asked;
   if (me && !players[me.id]) players[me.id] = { v:me.v, name:me.name, out:false };
   clients = BROKERS.map(url => {
@@ -488,21 +548,21 @@ function draw(){
   $('how').hidden = !others.length || cfg.m === 'impostor'; $('list').classList.toggle('plain', cfg.m === 'impostor');
   $('age').textContent = shown ? valueText(me.id) : '?';
   $('age').className = shown && cfg.m !== 'edad' ? 'long' : '';
-  const spy = cfg.m === 'impostor', dealt = !!word(), all = live().length;
-  $('recast').hidden = spy ? !isAdmin() || !dealt : cfg.m !== 'quien' || players[me.id].seen === round;
+  const spy = cfg.m === 'impostor', dealt = !!word(), all = live().length, t = table(), late = !!t && !t.j.includes(me.id), dead = !!t && gone(t).includes(me.id);
+  $('recast').hidden = spy ? !isAdmin() || !dealt || !!t?.fin : cfg.m !== 'quien' || players[me.id].seen === round;
   $('recast').textContent = spy ? 'Cambiar la palabra' : 'Cambiar mi personaje';
   $('next').textContent = spy ? (dealt ? 'Terminar ronda' : 'Repartir palabras') : 'Nueva ronda';
   $('next').disabled = spy && !dealt && all < MINP;
   $('ideaT').textContent = spy ? 'Consejos' : '¿No sabés qué preguntar?'; $('more').textContent = spy ? 'Otro consejo' : 'Otra idea';
   const seen = players[me.id].seen === round;
   $('reveal').textContent = shown ? 'Tapar' : 'Ver ' + M().mine;
-  $('reveal').hidden = spy && !dealt;
-  const first = nameOf(charOf(round, 'empieza')), im = spies().includes(me.id);
-  $('tip').textContent = spy ? (!dealt ? (all < MINP ? 'Hacen falta al menos ' + MINP + ' jugadores. Pasales el código o el link.' : isAdmin() ? 'Cuando estén todos, repartí las palabras.' : 'Esperando a que el admin reparta las palabras.') : shown ? (im ? (cfg.pista ? 'Categoría: ' + wordCat(word()) + '. Disimulá.' : 'Disimulá.') : 'Que no se te note.') : (spies().length > 1 ? 'Hay ' + spies().length + ' impostores. ' : '') + 'Empieza ' + first + '. Cada uno da una pista y después votan.') : shown ? '¿Le habías pegado?' : seen ? 'Ya viste ' + M().yours + '. Volvés a jugar en la próxima ronda.' : 'Preguntales a los demás: ' + M().ask;
+  $('reveal').hidden = spy && (!dealt || late);
+  const first = nameOf(starter(t)), im = spies().includes(me.id), left = t ? alive(t).filter(id => spies().includes(id)).length : spies().length;
+  $('tip').textContent = spy ? (!dealt ? (all < MINP ? 'Hacen falta al menos ' + MINP + ' jugadores. Pasales el código o el link.' : isAdmin() ? 'Cuando estén todos, repartí las palabras.' : 'Esperando a que el admin reparta las palabras.') : late ? 'Entraste con la ronda empezada. Mirá esta y jugás en la próxima.' : shown ? (im ? (cfg.pista ? 'Categoría: ' + wordCat(word()) + '. Disimulá.' : 'Disimulá.') : 'Que no se te note.') : t?.fin ? 'Terminó la ronda.' : dead ? 'Quedaste afuera. Mirá sin dar pistas.' : (spies().length > 1 ? (left < spies().length ? (left > 1 ? 'Quedan ' : 'Queda ') : 'Hay ') + left + (left > 1 ? ' impostores. ' : ' impostor. ') : '') + 'Empieza ' + first + '. Cada uno da una pista y después votan.') : shown ? '¿Le habías pegado?' : seen ? 'Ya viste ' + M().yours + '. Volvés a jugar en la próxima ronda.' : 'Preguntales a los demás: ' + M().ask;
   $('count').textContent = others.length ? 'Los demás (' + others.length + ')' : 'Todavía no apareció nadie más. Pasales el código o el link.';
   $('list').replaceChildren(...others.map(([id, p]) => {
     const el = (t, c, s) => { const e = document.createElement(t); if (c) e.className = c; if (s) e.textContent = s; return e; };
-    const li = el('li', !spy && p.seen === round ? 'seen' : ''), card = el('button', 'card'), i = el('i');
+    const fuera = !!t && gone(t).includes(id), li = el('li', fuera || !spy && p.seen === round ? 'seen' : ''), card = el('button', 'card'), i = el('i');
     li.dataset.id = id; if (peek === id) li.classList.add('up');
     if (!spy){
     card.setAttribute('aria-label', 'Dar vuelta la tarjeta de ' + p.name);
@@ -515,10 +575,12 @@ function draw(){
     card.oncontextmenu = e => e.preventDefault();
     li.append(el('span', 'name', p.name));
     if (id === admin.id) li.append(el('small', '', 'Admin'));
+    if (t){ const s = fuera ? 'Afuera: era ' + (spies().includes(id) ? 'impostor' : 'inocente') : !t.j.includes(id) ? 'Juega la próxima' : t.on && voteOf(t, id) ? 'Ya votó' : ''; if (s) li.append(el('small', '', s)); }
     if (!spy && p.seen === round) li.append(el('small', '', 'Ya sabe ' + M().knows));
     if (isAdmin()){ const x = el('button', 'x', '×'); x.setAttribute('aria-label', 'Sacar a ' + p.name); x.onclick = () => ask('¿Sacar a ' + p.name + ' de la sala?', () => remove(id)); li.append(x); }
     return li;
   }));
+  drawVote(t);
   // Ranking por nombre, así suma aunque alguien salga y vuelva a entrar.
   const rank = {};
   for (const r in wins) for (const id of wins[r]){ const n = nameOf(id), k = n.toLowerCase(); (rank[k] ||= { n, c:0 }).c++; }
@@ -528,6 +590,66 @@ function draw(){
   $('log').hidden = !Object.keys(wins).length;
   $('rounds').replaceChildren(...Object.keys(wins).sort((a, b) => b - a).map(r => { const e = document.createElement('p'); e.textContent = 'Ronda ' + r + ': ' + winners(r) + (word(r) ? '. La palabra era ' + word(r) + ', impostor: ' + join(spies(r).map(nameOf)) : casts[r] ? '. ' + Object.keys(casts[r]).filter(id => players[id]).map(id => nameOf(id) + ' era ' + charOf(r, id)).join(', ') : '') + (res[r] ? '. ' + sorted(res[r]).map(x => nameOf(x[0]) + ' ' + offText(x).toLowerCase()).join(', ') : ''); return e; }));
 }
+// Panel de la votación. Las opciones se rearman solo si cambian, para no perder lo que se está eligiendo.
+let optsOf = '', again = false, heard = null;
+const picked = () => $('voteOpts').querySelector(':checked')?.value || '';
+function drawVote(t){
+  $('vote').hidden = !t; if (!t){ heard = null; return; }
+  const boss = isAdmin(), a = alive(t), can = t.on && a.includes(me.id), done = can && !!voteOf(t, me.id), choose = can && (!done || again), many = spies().length > 1, k = [t.r, t.d, t.h.length].join('.');
+  $('voteT').textContent = t.fin ? (t.fin === 'civ' ? '¡Ganó el grupo!' : many ? 'Ganaron los impostores' : 'Ganó el impostor') : t.on ? '¿A quién echan?' : 'Votación ' + (t.h.length + 1);
+  const rule = t.j.length <= CHICA ? 'Son pocos: si echan a un inocente, gana el impostor.' : many ? 'Los impostores ganan si quedan tantos como inocentes.' : 'El impostor gana si quedan solo 2 jugadores.';
+  $('voteP').textContent = t.fin ? finText(t) : choose ? 'Tu voto es secreto hasta que voten todos.' : done ? 'Listo, ya votaste.' : t.on ? 'En esta votación no participás.' : (boss ? 'Cuando terminen de debatir, abrí la votación. ' : 'Cuando terminen de debatir, el admin abre la votación. ') + rule;
+  const names = a.filter(id => id !== me.id).map(id => [id, nameOf(id)]).sort((x, y) => x[1].localeCompare(y[1])), sig = choose ? k + JSON.stringify(names) : '';
+  if (sig !== optsOf){
+    const was = optsOf.startsWith(k + '[') ? picked() : ''; optsOf = sig;
+    $('voteOpts').replaceChildren(...(choose ? [...names, [SALTEA, 'Saltear']] : []).map(([id, n]) => { const l = document.createElement('label'), r = document.createElement('input'); r.type = 'radio'; r.name = 'voto'; r.value = id; r.checked = id === was; if (id === SALTEA) l.className = 'skip'; l.append(r, n); return l; }));
+  }
+  $('voteOpts').hidden = !choose;
+  const miss = a.filter(id => !voteOf(t, id)).map(nameOf);
+  $('voteS').hidden = !t.on; $('voteS').textContent = t.on ? 'Votaron ' + (a.length - miss.length) + ' de ' + a.length + '.' + (miss.length ? (miss.length > 1 ? ' Faltan ' : ' Falta ') + join(miss) + '.' : '') : '';
+  $('voteGo').hidden = t.fin || (t.on ? !can : !boss); $('voteGo').className = t.on && !choose ? 'soft' : 'main';
+  $('voteGo').textContent = !t.on ? 'Empezar a votar' : choose ? 'Confirmar voto' : 'Cambiar mi voto'; $('voteGo').disabled = choose && !picked();
+  $('voteEnd').hidden = !boss || !t.on; $('voteLog').hidden = t.on || !t.h.length;
+  // Avisa lo que cambió desde la última vez que se dibujó; al recargar la página no repite nada.
+  const was = heard; heard = { d:t.r + '.' + t.d, n:t.h.length, on:t.on, fin:t.fin };
+  if (!was || was.d !== heard.d) return;
+  if (t.h.length > was.n || t.fin && !was.fin){ again = false; voteResult(t, t.h.length > was.n); }
+  else if (t.on && !was.on){ again = false; if ($('voteRes').open) $('voteRes').close(); if (can){ navigator.vibrate?.(200); toast('¡A votar!'); } $('vote').scrollIntoView({ block:'center' }); }
+}
+const finText = t => { const i = spies().map(nameOf); return (i.length > 1 ? 'Los impostores eran ' : 'El impostor era ') + join(i) + '. ' + (t.fin === 'civ' ? 'Última chance: si adivina la palabra, se lleva la ronda.' : 'La palabra se muestra al terminar la ronda.'); };
+function voteResult(t, fresh){
+  const [out, v] = fresh ? t.h[t.h.length - 1] : ['', []], bad = spies().includes(out), c = tally(v), n = alive(t).length;
+  $('voteResT').textContent = !fresh ? 'Terminó la ronda' : out ? (out === me.id ? 'Quedaste afuera' : nameOf(out) + ' quedó afuera') : 'No salió nadie';
+  const why = !fresh ? '' : out ? (out === me.id ? 'Eras ' : 'Era ') + (bad ? (spies().length > 1 ? 'impostor' : 'el impostor') : 'inocente') + '. ' : !v.length ? 'Nadie votó. ' : c.filter(x => x[0] !== SALTEA).length && c[0][1].length > (c.find(x => x[0] === SALTEA)?.[1].length || 0) ? 'Hubo empate. ' : 'Ganó saltear. ';
+  const end = t.fin === 'civ' ? '¡Ganó el grupo! ' : t.fin ? (spies().length > 1 ? 'Ganaron los impostores. ' : 'Ganó el impostor. ') : '';
+  $('voteResP').textContent = why + (t.fin ? end + finText(t) : 'Siguen ' + n + '. Otra vuelta de pistas: empieza ' + nameOf(starter(t)) + '.');
+  const row = (a, b, who, top) => { const li = document.createElement('li'), s = document.createElement('strong'), x = document.createElement('span'), y = document.createElement('span'), d = document.createElement('div'); if (top) li.className = 'top'; x.textContent = a; y.textContent = b; s.append(x, y); d.textContent = who; li.append(s, d); return li; };
+  $('tally').replaceChildren(...c.map(([to, by]) => row(to === SALTEA ? 'Saltear' : nameOf(to), by.length + (by.length > 1 ? ' votos' : ' voto'), by.map(nameOf).join(', '), to === out)));
+  $('tally').hidden = !c.length;
+  if (!$('voteRes').open) $('voteRes').showModal();
+}
+$('voteOpts').onchange = () => { $('voteGo').disabled = !picked(); };
+$('voteOk').onclick = () => $('voteRes').close();
+$('voteLog').onclick = () => { const t = table(); if (t?.h.length) voteResult(t, true); };
+$('voteGo').onclick = () => {
+  const t = table(); if (!t || t.fin) return;
+  if (!t.on){
+    if (!isAdmin()) return;
+    mesa = { ...t, v:t.v + 1, on:true };
+    if (clock.rest || clock.end > Date.now()) setClock(clock.k + 1, 0);
+  } else {
+    if (!alive(t).includes(me.id)) return;
+    if (voteOf(t, me.id) && !again){ again = true; return draw(); }
+    const to = picked(); if (!to) return;
+    const old = votos[me.id]; votos[me.id] = [t.r, t.d, t.h.length, (old?.[3] || 0) + 1, to]; again = false; mesaTick();
+  }
+  save(); send(); draw();
+};
+$('voteEnd').onclick = () => {
+  const t = table(); if (!t?.on) return;
+  const k = t.h.length, d = t.d, miss = alive(t).filter(id => !voteOf(t, id)).map(nameOf);
+  ask('Todavía no ' + (miss.length > 1 ? 'votaron ' : 'votó ') + join(miss) + '. ¿Cerrar igual?', () => { const n = table(); if (!n?.on || n.h.length !== k || n.d !== d) return; if (mesaTick(true)){ save(); send(); draw(); } });
+};
 // Apuntes: quedan solo en este celular, nunca se mandan a la sala.
 let notesKey = '';
 function notes(){
@@ -621,7 +743,7 @@ function paintMode(){
   document.documentElement.dataset.mode = k;
   document.querySelector('[name=theme-color]').content = m.color;
   $('title').textContent = m.title; document.title = m.title + ' | Otra ronda';
-  $('intro').textContent = k === 'impostor' ? 'Todos reciben la misma palabra, menos el impostor. Cada uno da una pista y después votan quién miente. De 3 jugadores en adelante.' : 'Te toca ' + m.got + (k === 'quien' ? '. Todos lo ven, menos vos. Hacé preguntas de sí o no y adivinalo.' : (k === 'edad' ? ' entre 1 y 105 años' : '') + '. Todos la ven, menos vos. Preguntá qué podés hacer y adivinala.');
+  $('intro').textContent = k === 'impostor' ? 'Todos reciben la misma palabra, menos el impostor. Cada uno da una pista, debaten y votan en secreto a quién echar. De 3 jugadores en adelante.' : 'Te toca ' + m.got + (k === 'quien' ? '. Todos lo ven, menos vos. Hacé preguntas de sí o no y adivinalo.' : (k === 'edad' ? ' entre 1 y 105 años' : '') + '. Todos la ven, menos vos. Preguntá qué podés hacer y adivinala.');
   $('notes').placeholder = m.note;
   $('reglas').firstChild.href = { edad:'que-edad-tengo', plata:'cuanta-plata-tengo', quien:'quien-soy', impostor:'impostor' }[k] + '.html';
   if (code && deckOf !== k) idea();
@@ -635,7 +757,7 @@ const endPick = picker($('endMode'));
 homePick.legend('¿A qué juegan?'); endPick.legend('Próxima ronda');
 homePick.set({ ...cfg, m:asked });
 function screen(){ $('homeMode').hidden = $('reglas').hidden = $('haveCode').hidden = !!code; $('codeBox').hidden = code.length !== 6; $('codeText').textContent = pretty(code); paintMode(); $('home').hidden = !!me; $('room').hidden = !me; $('go').textContent = code ? 'Entrar a la sala' : 'Crear sala'; draw(); run(); }
-function remove(id){ const p = players[id]; players[id] = { ...p, v:p.v + 1, out:true }; save(); send(); draw(); }
+function remove(id){ const p = players[id]; players[id] = { ...p, v:p.v + 1, out:true }; mesaTick(); save(); send(); draw(); }
 function toast(t){ $('toast').textContent = t; $('toast').hidden = false; clearTimeout(timer); timer = setTimeout(() => $('toast').hidden = true, 3000); }
 function ask(t, fn){ $('q').textContent = t; $('yes').onclick = () => { $('dlg').close(); fn(); }; $('dlg').showModal(); }
 // Aviso para todos cuando alguien mira su edad.
@@ -701,8 +823,9 @@ function endRound(swap){
   dirty = false;
   if (cfg.m === 'impostor'){
     $('endQ').textContent = word() ? '¿Cómo terminó la ronda ' + round + '?' : '¿A qué juegan ahora?';
-    $('endP').textContent = word() ? 'Al confirmar, todos ven quién era el impostor.' : '';
-    $('pick').innerHTML = word() ? [['civ', spies().length > 1 ? 'Descubrieron a los impostores' : 'Descubrieron al impostor'], ['imp', spies().length > 1 ? 'Se escaparon los impostores' : 'Se escapó el impostor'], ['', 'Sin ganador']].map(([v, t]) => `<label><input type="radio" name="fin" value="${v}"${v ? '' : ' checked'}>${t}</label>`).join('') : '';
+    const fin = table()?.fin || '';
+    $('endP').textContent = fin === 'civ' ? 'Si en la última chance adivinó la palabra, marcá que se escapó.' : word() ? 'Al confirmar, todos ven quién era el impostor y la palabra.' : '';
+    $('pick').innerHTML = word() ? [['civ', spies().length > 1 ? 'Descubrieron a los impostores' : 'Descubrieron al impostor'], ['imp', spies().length > 1 ? 'Se escaparon los impostores' : 'Se escapó el impostor'], ['', 'Sin ganador']].map(([v, t]) => `<label><input type="radio" name="fin" value="${v}"${v === fin ? ' checked' : ''}>${t}</label>`).join('') : '';
     $('endYes').textContent = 'Empezar ronda ' + (round + 1); $('pick').onchange = null; $('end').showModal(); return;
   }
   $('endQ').textContent = plata ? 'Fin de la ronda ' + round : '¿Alguien acertó en la ronda ' + round + '?';
@@ -747,7 +870,7 @@ if (view){ view.onscroll = lift; view.onresize = () => { lift(); requestAnimatio
 $('notes').onfocus = () => setTimeout(clear, 350);
 $('redo').onclick = () => { if (isAdmin()){ setClock(clock.k + 1, 0); send(); } };
 $('per').onchange = () => { setPer(); paint(); }; $('per').onfocus = () => $('per').select();
-$('recast').onclick = () => cfg.m === 'impostor' ? ask('¿Cambiar la palabra? También se sortea de nuevo al impostor.', () => { if (!isAdmin()) return; dealSpies(round); shown = false; save(); send(); draw(); toast('Listo, hay palabra nueva.'); }) : ask('¿Cambiar tu personaje por otro? Sirve si los demás no lo conocen.', () => { deal(round, me.id); save(); send(); draw(); toast('Listo, ya tenés otro personaje.'); });
+$('recast').onclick = () => cfg.m === 'impostor' ? ask('¿Cambiar la palabra? También se sortea de nuevo al impostor y vuelven a jugar todos.', () => { if (!isAdmin()) return; dealSpies(round); shown = false; save(); send(); draw(); toast('Listo, hay palabra nueva.'); }) : ask('¿Cambiar tu personaje por otro? Sirve si los demás no lo conocen.', () => { deal(round, me.id); save(); send(); draw(); toast('Listo, ya tenés otro personaje.'); });
 $('endNo').onclick = () => $('end').close();
 $('endYes').onclick = () => {
   if (!isAdmin()) return $('end').close();
@@ -755,10 +878,10 @@ $('endYes').onclick = () => {
     res[round] = { v:(res[round]?.v || 0) + 1, cur:cfg.cur, rows:guesses() };
     dirty = false; showOff(); label(); save(); send(); draw(); return;
   }
-  const g = endPick.get(), was = cfg.m; if (!g) return;
+  const g = endPick.get(), was = cfg.m, sat = table()?.j; if (!g) return;
   if (['m', 'min', 'max', 'cur', 'cats', 'own', 'imp', 'pista'].some(k => String(g[k]) !== String(cfg[k]))){ cfg = { ...clean(g), v:cfg.v + 1 }; paintMode(); }
   const end = document.querySelector('#pick [name=fin]:checked')?.value, bad = spies();
-  wins[round] = was === 'impostor' ? (end ? live().map(([id]) => id).filter(id => bad.includes(id) === (end === 'imp')) : []) : [...document.querySelectorAll('#pick input:checked')].map(c => c.value);
+  wins[round] = was === 'impostor' ? (end ? live().map(([id]) => id).filter(id => (!sat || sat.includes(id)) && bad.includes(id) === (end === 'imp')) : []) : [...document.querySelectorAll('#pick input:checked')].map(c => c.value);
   medir('ronda', { juego:was, jugadores:live().length });
   if (clock.rest || clock.end > Date.now()) setClock(clock.k + 1, 0);
   if (cfg.m === 'quien') for (const [id] of live()) deal(round + 1, id);
